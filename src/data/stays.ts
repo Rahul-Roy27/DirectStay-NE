@@ -24,7 +24,6 @@ export const SEED_STAYS: Stay[] = [
     heroImage: '/images/stays/crescent-kohima.jpg',
     galleryImages: [
       '/images/stays/crescent-kohima.jpg',
-      '/images/stays/crescent-kohima-room.jpg',
       '/images/stays/crescent-kohima-dining.jpg',
     ],
     amenities: [
@@ -110,7 +109,6 @@ export const SEED_STAYS: Stay[] = [
     heroImage: '/images/stays/khonoma-terrace.jpg',
     galleryImages: [
       '/images/stays/khonoma-terrace.jpg',
-      '/images/stays/khonoma-terrace-hearth.jpg',
       '/images/stays/khonoma-terrace-fields.jpg',
     ],
     amenities: [
@@ -184,11 +182,7 @@ export const SEED_STAYS: Stay[] = [
     weatherReschedulePolicy:
       'Zero penalty credit note if NH-10 Sevoke–Gangtok route faces landslide closures.',
     heroImage: '/images/stays/mg-marg-heritage.jpg',
-    galleryImages: [
-      '/images/stays/mg-marg-heritage.jpg',
-      '/images/stays/mg-marg-heritage-suite.jpg',
-      '/images/stays/mg-marg-heritage-lounge.jpg',
-    ],
+    galleryImages: ['/images/stays/mg-marg-heritage.jpg'],
     amenities: [
       'Double-Glazed Quiet Windows',
       'Nathula Permit Coordination',
@@ -262,7 +256,6 @@ export const SEED_STAYS: Stay[] = [
     heroImage: '/images/stays/kanchenjunga-mist.jpg',
     galleryImages: [
       '/images/stays/kanchenjunga-mist.jpg',
-      '/images/stays/kanchenjunga-mist-deck.jpg',
       '/images/stays/kanchenjunga-mist-tea.jpg',
     ],
     amenities: [
@@ -338,7 +331,6 @@ export const SEED_STAYS: Stay[] = [
     heroImage: '/images/stays/pinecrest-shillong.jpg',
     galleryImages: [
       '/images/stays/pinecrest-shillong.jpg',
-      '/images/stays/pinecrest-shillong-veranda.jpg',
       '/images/stays/pinecrest-shillong-room.jpg',
     ],
     amenities: [
@@ -414,7 +406,6 @@ export const SEED_STAYS: Stay[] = [
     heroImage: '/images/stays/lachung-retreat.jpg',
     galleryImages: [
       '/images/stays/lachung-retreat.jpg',
-      '/images/stays/lachung-retreat-river.jpg',
       '/images/stays/lachung-retreat-room.jpg',
     ],
     amenities: [
