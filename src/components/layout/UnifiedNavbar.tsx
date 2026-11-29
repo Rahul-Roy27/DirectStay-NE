@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { DirectStayCrest } from '../ui/BrandLogos';
@@ -23,20 +23,29 @@ const HOST_ROUTE_PREFIXES = ['/hosts', '/onboard', '/dashboard'];
 export function UnifiedNavbar() {
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const isHostMode = HOST_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
   const navItems = isHostMode ? HOST_NAV_ITEMS : TRAVELER_NAV_ITEMS;
 
+  const handleCloseDrawer = () => {
+    setDrawerOpen(false);
+    window.requestAnimationFrame(() => {
+      menuButtonRef.current?.focus();
+    });
+  };
+
   return (
     <>
       <header className="sticky top-0 z-30 h-14 border-b border-[rgba(197,164,109,0.24)] bg-[#121211] md:h-16">
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 px-4 md:px-6">
+        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 px-3 sm:px-4 md:px-6">
           {/* Left: Crest + Wordmark */}
           <Link
             to={isHostMode ? '/hosts' : '/'}
-            className="flex shrink-0 items-center gap-2.5 rounded-[2px] py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A46D]"
+            aria-label="DirectStay NE Home"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2.5 rounded-[2px] py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] sm:justify-start"
           >
-            <DirectStayCrest size={28} />
+            <DirectStayCrest size={26} />
             <span className="hidden font-display text-[18px] font-semibold uppercase tracking-[2.5px] text-[#F5F1E8] whitespace-nowrap sm:inline">
               DIRECTSTAY NE
             </span>
@@ -45,11 +54,11 @@ export function UnifiedNavbar() {
           {/* Center: Mode Switcher Pill */}
           <nav
             aria-label="Platform Mode"
-            className="inline-flex items-center rounded-[999px] border border-[rgba(197,164,109,0.3)] bg-[#1A1A18] p-0.5"
+            className="inline-flex min-w-0 items-center rounded-[999px] border border-[rgba(197,164,109,0.3)] bg-[#1A1A18] p-0.5"
           >
             <Link
               to="/"
-              className={`inline-flex min-h-[40px] items-center rounded-[999px] px-3 text-xs whitespace-nowrap transition-colors duration-200 md:px-4 md:text-sm ${
+              className={`inline-flex min-h-[44px] items-center rounded-[999px] px-2.5 text-[11px] whitespace-nowrap transition-colors duration-200 sm:px-3.5 sm:text-xs md:px-4 md:text-sm ${
                 !isHostMode
                   ? 'bg-[#C5A46D] font-semibold text-[#121211]'
                   : 'font-medium text-[#D4CEC3] hover:text-[#F5F1E8]'
@@ -59,7 +68,7 @@ export function UnifiedNavbar() {
             </Link>
             <Link
               to="/hosts"
-              className={`inline-flex min-h-[40px] items-center rounded-[999px] px-3 text-xs whitespace-nowrap tabular-nums transition-colors duration-200 md:px-4 md:text-sm ${
+              className={`inline-flex min-h-[44px] items-center rounded-[999px] px-2.5 text-[11px] whitespace-nowrap tabular-nums transition-colors duration-200 sm:px-3.5 sm:text-xs md:px-4 md:text-sm ${
                 isHostMode
                   ? 'bg-[#C5A46D] font-semibold text-[#121211]'
                   : 'font-medium text-[#D4CEC3] hover:text-[#F5F1E8]'
@@ -70,7 +79,7 @@ export function UnifiedNavbar() {
           </nav>
 
           {/* Right: Track Nav Links + CTA / Mobile Drawer Toggle */}
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-4">
             <nav
               aria-label={isHostMode ? 'Host Navigation' : 'Traveler Navigation'}
               className="hidden items-center gap-6 lg:flex"
@@ -94,11 +103,12 @@ export function UnifiedNavbar() {
             </Link>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[rgba(197,164,109,0.28)] text-[#F5F1E8] transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#C5A46D] lg:hidden"
+              className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[rgba(197,164,109,0.28)] text-[#F5F1E8] transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#C5A46D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -110,7 +120,7 @@ export function UnifiedNavbar() {
         isOpen={drawerOpen}
         isHostMode={isHostMode}
         navItems={navItems}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleCloseDrawer}
       />
     </>
   );

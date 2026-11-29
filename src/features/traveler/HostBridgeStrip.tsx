@@ -14,7 +14,7 @@ export function HostBridgeStrip() {
 
         <Link
           to="/hosts"
-          className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-[2px] bg-[#C5A46D] px-6 text-sm font-semibold text-[#121211] whitespace-nowrap transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
+          className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-[2px] bg-[#C5A46D] px-6 text-sm font-semibold text-[#121211] whitespace-nowrap transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] md:w-auto"
         >
           <span>Switch to Host Platform</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

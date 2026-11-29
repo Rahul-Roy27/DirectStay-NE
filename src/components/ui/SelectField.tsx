@@ -34,10 +34,16 @@ export function SelectField<T extends string | number>({
   );
   const containerRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const optionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const labelId = useId();
   const listboxId = useId();
 
   const selectedOption = options.find((opt) => opt.value === value) ?? options[0];
+
+  useEffect(() => {
+    if (!open) return;
+    optionRefs.current[highlightedIndex]?.scrollIntoView({ block: 'nearest' });
+  }, [open, highlightedIndex]);
 
   useEffect(() => {
     if (!open) return;
@@ -118,7 +124,7 @@ export function SelectField<T extends string | number>({
         aria-controls={open ? listboxId : undefined}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex h-12 min-h-[44px] w-full items-center justify-between gap-2 rounded-[2px] border bg-white px-3 text-left text-base text-[#121211] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
+        className={`flex h-12 min-h-[44px] w-full items-center justify-between gap-1.5 rounded-[2px] border bg-white px-2.5 text-left text-base text-[#121211] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] sm:gap-2 sm:px-3 ${
           open
             ? 'border-[#C5A46D]'
             : 'border-[#121211]/25 hover:border-[#121211]/55'
@@ -138,7 +144,7 @@ export function SelectField<T extends string | number>({
           id={listboxId}
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute left-0 z-40 mt-1 max-h-64 w-full overflow-y-auto rounded-[4px] border border-[#D4CEC3] bg-[#F5F1E8] py-1 shadow-[0_12px_28px_rgba(18,18,17,0.18)]"
+          className="absolute left-0 z-40 mt-1 max-h-56 w-full overflow-y-auto overscroll-contain rounded-[4px] border border-[#D4CEC3] bg-[#F5F1E8] py-1 shadow-[0_12px_28px_rgba(18,18,17,0.18)]"
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
@@ -159,6 +165,9 @@ export function SelectField<T extends string | number>({
                 ) : null}
 
                 <div
+                  ref={(el) => {
+                    optionRefs.current[idx] = el;
+                  }}
                   role="option"
                   aria-selected={isSelected}
                   onMouseEnter={() => setHighlightedIndex(idx)}

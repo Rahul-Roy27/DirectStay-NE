@@ -16,7 +16,7 @@ interface HeroVideoLoopProps {
 }
 
 /**
- * Desktop-only dual-buffer hero background video loop.
+ * Dual-buffer hero background video loop across mobile and desktop.
  * Holds each clip equally for 6.5s and crossfades cleanly over 1.25s via GSAP autoAlpha.
  */
 export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
@@ -38,13 +38,11 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
     return null;
   };
 
-  // Initialize slot A and preload slot B only on desktop (>= 768px)
+  // Initialize slot A and preload slot B on mount
   useEffect(() => {
-    const isDesktop =
-      typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
     const slotA = slotARef.current;
     const slotB = slotBRef.current;
-    if (!isDesktop || !slotA || !slotB) return;
+    if (!slotA || !slotB) return;
 
     activeIdxRef.current = 0;
     queuedIdxRef.current = 1;
@@ -71,11 +69,9 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
 
   // Sync play/pause and equal-interval crossfade schedule
   useEffect(() => {
-    const isDesktop =
-      typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
     const slotA = slotARef.current;
     const slotB = slotBRef.current;
-    if (!isDesktop || !slotA || !slotB) return;
+    if (!slotA || !slotB) return;
 
     const getActiveVideo = () => (activeSlotRef.current === 0 ? slotA : slotB);
     const getIdleVideo = () => (activeSlotRef.current === 0 ? slotB : slotA);
@@ -187,9 +183,10 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
   }, [paused]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
       <video
         ref={slotARef}
+        autoPlay
         muted
         loop
         playsInline

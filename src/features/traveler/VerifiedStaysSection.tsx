@@ -76,7 +76,7 @@ export function VerifiedStaysSection({
         <div
           role="tablist"
           aria-label="Filter Stays by Destination"
-          className="no-scrollbar mb-6 flex gap-2 overflow-x-auto border-b border-[rgba(197,164,109,0.2)] pb-6"
+          className="no-scrollbar mb-6 flex snap-x snap-mandatory gap-2 overflow-x-auto border-b border-[rgba(197,164,109,0.2)] pb-6"
         >
           {CITY_PILLS.map((city) => {
             const isActive =
@@ -90,7 +90,7 @@ export function VerifiedStaysSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectCity(city)}
-                className={`min-h-[44px] shrink-0 rounded-[999px] px-4 text-sm whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
+                className={`min-h-[44px] shrink-0 snap-start rounded-[999px] px-4 text-sm whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
                   isActive
                     ? 'bg-[#C5A46D] font-semibold text-[#121211]'
                     : 'border border-[rgba(197,164,109,0.3)] font-medium text-[#D4CEC3] hover:border-[#C5A46D] hover:text-[#F5F1E8]'

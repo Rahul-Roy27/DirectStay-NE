@@ -88,6 +88,10 @@ export function TravelerHomePage() {
             });
           },
         });
+
+        document.fonts?.ready.then(() => {
+          ScrollTrigger.refresh();
+        });
       });
 
       return () => mm.revert();

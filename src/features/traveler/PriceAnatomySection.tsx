@@ -45,7 +45,7 @@ export function PriceAnatomySection() {
               </div>
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[#2A2E2B]">OTA commission &amp; GST markup (23.6%)</span>
-                <span className="rounded-[2px] border border-[#C04A3E]/40 bg-[#C04A3E]/10 px-2 py-0.5 text-xs font-medium text-[#C04A3E] tabular-nums">
+                <span className="shrink-0 whitespace-nowrap rounded-[2px] border border-[#C04A3E]/40 bg-[#C04A3E]/10 px-2 py-0.5 text-xs font-medium text-[#C04A3E] tabular-nums">
                   + {formatINR(markup)}
                 </span>
               </div>
@@ -81,7 +81,7 @@ export function PriceAnatomySection() {
               </div>
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[#D4CEC3]">Middleman booking fee</span>
-                <span className="rounded-[2px] bg-[#2F6F5E] px-2 py-0.5 text-xs font-medium text-[#F5F1E8] tabular-nums">
+                <span className="shrink-0 whitespace-nowrap rounded-[2px] bg-[#2F6F5E] px-2 py-0.5 text-xs font-medium text-[#F5F1E8] tabular-nums">
                   {formatINR(0)}
                 </span>
               </div>

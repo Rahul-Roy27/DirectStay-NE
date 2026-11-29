@@ -156,34 +156,29 @@ export function TravelerHero({
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center overflow-hidden border-b border-[rgba(197,164,109,0.2)] bg-[#121211] px-5 pt-12 pb-16 text-[#F5F1E8] md:min-h-[calc(100svh-4rem)] md:px-6 md:pt-16 md:pb-20"
+      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-b border-[rgba(197,164,109,0.2)] bg-[#121211] px-4 pt-6 pb-16 text-[#F5F1E8] md:min-h-[calc(100svh-4rem)] md:px-6 md:pt-16 md:pb-20"
     >
-      {/* Static Mountain Fallback Image */}
-      <ResilientImage
-        src="/images/stays/crescent-kohima.jpg"
-        alt="Mist-covered green mountains in Northeast India overlooking a timber hillside stay"
-        className="hero-mountain-media pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
-      />
+      {/* Background Media Wrapper (isolated overflow-hidden so dropdown menus never clip) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <ResilientImage
+          src="/images/stays/crescent-kohima.jpg"
+          alt="Mist-covered green mountains in Northeast India overlooking a timber hillside stay"
+          className="hero-mountain-media h-full w-full object-cover"
+        />
+        <HeroVideoLoop paused={motionPaused} />
+        <div className="hero-mountain-scrim absolute inset-0 z-[1]" />
+      </div>
 
-      {/* Desktop Multi-Video Crossfade Loop */}
-      <HeroVideoLoop paused={motionPaused} />
-
-      {/* Pine-Obsidian Scrim */}
-      <div
-        aria-hidden="true"
-        className="hero-mountain-scrim pointer-events-none absolute inset-0 z-[1]"
-      />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Editorial Headline + Value Strip */}
-        <div className="flex flex-col items-start gap-5 text-left lg:col-span-7">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-y-5 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6">
+        {/* Block 1: Editorial Headline */}
+        <div className="flex flex-col items-start gap-3.5 text-left lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
           <div data-hero-item className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#D4CEC3]">
+            <span className="text-[11px] font-medium text-[#D4CEC3] sm:text-xs">
               Direct booking across
             </span>
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#C5A46D]">
+            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-medium text-[#C5A46D] sm:gap-x-2 sm:text-xs">
               {NORTHEAST_STATES.map((state, idx) => (
-                <span key={state} className="inline-flex items-center gap-2 whitespace-nowrap">
+                <span key={state} className="inline-flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                   {idx > 0 ? (
                     <span aria-hidden="true" className="text-[#8C857B]">
                       ·
@@ -197,7 +192,7 @@ export function TravelerHero({
 
           <h1
             data-hero-item
-            className="max-w-2xl font-display text-[36px] leading-[1.08] font-semibold tracking-tight text-[#F5F1E8] md:text-[54px] md:leading-[1.05]"
+            className="max-w-2xl font-display text-[34px] leading-[1.08] font-semibold tracking-tight text-[#F5F1E8] sm:text-[40px] md:text-[54px] md:leading-[1.05]"
           >
             Book Northeast Stays Direct. Skip the 20% OTA Markup.
           </h1>
@@ -209,45 +204,15 @@ export function TravelerHero({
             Verified independent hotels, guesthouses, and homestays—booked directly with the host
             at their real room tariff.
           </p>
-
-          <div
-            data-hero-item
-            className="mt-2 grid w-full max-w-xl grid-cols-1 gap-4 border-t border-[rgba(197,164,109,0.24)] pt-5 sm:grid-cols-3"
-          >
-            <div>
-              <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
-                0% Traveler fee
-              </span>
-              <span className="mt-0.5 block text-xs text-[#D4CEC3]">
-                Real host room tariff
-              </span>
-            </div>
-            <div>
-              <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
-                25% UPI advance
-              </span>
-              <span className="mt-0.5 block text-xs text-[#D4CEC3]">
-                Verified gateway lock
-              </span>
-            </div>
-            <div>
-              <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
-                75% at check-in
-              </span>
-              <span className="mt-0.5 block text-xs text-[#D4CEC3]">
-                Pay directly at the desk
-              </span>
-            </div>
-          </div>
         </div>
 
-        {/* Right Column: Warm Ivory Search Card */}
+        {/* Block 2: Warm Ivory Search Card (2nd on mobile, right column on desktop) */}
         <form
           data-hero-item
           onSubmit={handleSubmit}
-          className="relative z-20 flex w-full flex-col gap-4 rounded-[4px] border border-[rgba(197,164,109,0.45)] bg-[#F5F1E8] p-5 text-left text-[#121211] md:p-7 lg:col-span-5"
+          className="relative z-20 flex w-full flex-col gap-4 rounded-[4px] border border-[rgba(197,164,109,0.45)] bg-[#F5F1E8] p-4 text-left text-[#121211] sm:p-5 md:p-7 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="font-display text-2xl font-semibold text-[#121211] md:text-[28px] md:leading-tight">
                 Find Direct Rates
@@ -256,12 +221,12 @@ export function TravelerHero({
                 Instant host calendar availability
               </p>
             </div>
-            <span className="rounded-[999px] bg-[#2F6F5E] px-3 py-1 text-xs font-medium text-[#F5F1E8] whitespace-nowrap tabular-nums">
+            <span className="shrink-0 rounded-[999px] bg-[#2F6F5E] px-2.5 py-1 text-[11px] font-medium text-[#F5F1E8] whitespace-nowrap tabular-nums sm:px-3 sm:text-xs">
               Save ₹500–₹1,200/nt
             </span>
           </div>
 
-          <div className="flex flex-col gap-3.5">
+          <div className="flex flex-col gap-3">
             <SelectField
               id="hero-destination"
               label="Destination"
@@ -270,9 +235,9 @@ export function TravelerHero({
               onChange={onDestinationChange}
             />
 
-            {/* 2x2 Secondary Controls Grid */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
+            {/* 2x2 Secondary Controls Grid (stays 2-col on mobile so hero fits cleanly) */}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="min-w-0">
                 <label
                   htmlFor="hero-checkin"
                   className="mb-1.5 block text-xs font-medium text-[#2A2E2B]"
@@ -285,7 +250,7 @@ export function TravelerHero({
                   min={minCheckIn}
                   value={checkIn}
                   onChange={(e) => onCheckInChange(e.target.value || minCheckIn)}
-                  className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-white px-3 text-base text-[#121211] tabular-nums transition-colors duration-200 hover:border-[#121211]/55 focus:border-[#C5A46D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
+                  className="h-12 min-h-[44px] w-full min-w-0 rounded-[2px] border border-[#121211]/25 bg-white px-2 text-base text-[#121211] tabular-nums [color-scheme:light] transition-colors duration-200 hover:border-[#121211]/55 focus:border-[#C5A46D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] sm:px-3"
                 />
               </div>
 
@@ -317,7 +282,7 @@ export function TravelerHero({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 rounded-[2px] border border-[#D4CEC3] bg-[#D4CEC3]/35 px-3.5 py-2.5 text-xs">
+          <div className="flex items-center justify-between gap-2 rounded-[2px] border border-[#D4CEC3] bg-[#D4CEC3]/35 px-3 py-2.5 text-xs">
             <span className="font-medium text-[#121211] tabular-nums">
               {matchCount} verified {matchCount === 1 ? 'stay' : 'stays'}
             </span>
@@ -362,14 +327,45 @@ export function TravelerHero({
             )}
           </div>
         </form>
+
+        {/* Block 3: 3-Column Trust Strip (3rd on mobile below card, below headline on desktop) */}
+        <div
+          data-hero-item
+          className="grid w-full max-w-xl grid-cols-3 gap-3 border-t border-[rgba(197,164,109,0.24)] pt-4 text-left lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start lg:gap-4 lg:pt-5"
+        >
+          <div>
+            <span className="block text-[11px] font-semibold text-[#C5A46D] tabular-nums sm:text-xs">
+              0% Fee
+            </span>
+            <span className="mt-0.5 block text-[11px] text-[#D4CEC3] sm:text-xs">
+              Real host tariff
+            </span>
+          </div>
+          <div>
+            <span className="block text-[11px] font-semibold text-[#C5A46D] tabular-nums sm:text-xs">
+              25% UPI
+            </span>
+            <span className="mt-0.5 block text-[11px] text-[#D4CEC3] sm:text-xs">
+              Verified advance
+            </span>
+          </div>
+          <div>
+            <span className="block text-[11px] font-semibold text-[#C5A46D] tabular-nums sm:text-xs">
+              75% Desk
+            </span>
+            <span className="mt-0.5 block text-[11px] text-[#D4CEC3] sm:text-xs">
+              Pay at check-in
+            </span>
+          </div>
+        </div>
       </div>
 
-      {/* Quiet Desktop Motion Toggle */}
+      {/* Quiet Motion Toggle */}
       <button
         type="button"
         onClick={() => setMotionPaused((prev) => !prev)}
         aria-label={motionPaused ? 'Play background video' : 'Pause background video'}
-        className="absolute bottom-4 left-6 z-20 hidden min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[rgba(197,164,109,0.2)] bg-[#121211]/65 px-2.5 text-xs text-[#D4CEC3]/85 transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#F5F1E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] md:inline-flex"
+        className="absolute bottom-3 left-4 z-20 inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[rgba(197,164,109,0.2)] bg-[#121211]/65 px-2.5 text-xs text-[#D4CEC3]/85 transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#F5F1E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] md:bottom-4 md:left-6"
       >
         {motionPaused ? (
           <Play className="h-3.5 w-3.5" aria-hidden="true" />

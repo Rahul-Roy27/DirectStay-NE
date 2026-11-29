@@ -7,7 +7,7 @@ import type { StayState } from '../../types/stay';
 
 const PERMIT_TABS: { state: StayState; label: string }[] = [
   { state: 'Nagaland', label: 'Nagaland ILP' },
-  { state: 'Sikkim', label: 'Sikkim / Nathula' },
+  { state: 'Sikkim', label: 'Sikkim Permit' },
   { state: 'Arunachal Pradesh', label: 'Arunachal ILP' },
 ];
 
@@ -113,7 +113,7 @@ export function GuestPassPreviewSection() {
             <div
               role="tablist"
               aria-label="Northeast State Permits"
-              className="grid grid-cols-3 gap-1.5 rounded-[2px] border border-[#D4CEC3] bg-[#D4CEC3]/40 p-1"
+              className="grid grid-cols-3 gap-2 rounded-[2px] border border-[#D4CEC3] bg-[#D4CEC3]/40 p-1"
             >
               {PERMIT_TABS.map((tab) => {
                 const isActive = selectedState === tab.state;
@@ -124,7 +124,7 @@ export function GuestPassPreviewSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedState(tab.state)}
-                    className={`min-h-[44px] rounded-[2px] px-2 text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211] ${
+                    className={`min-h-[44px] rounded-[2px] px-1.5 text-[11px] leading-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211] sm:px-2 sm:text-xs ${
                       isActive
                         ? 'bg-[#121211] font-semibold text-[#F5F1E8]'
                         : 'font-medium text-[#121211] hover:bg-[#D4CEC3]/70'
