@@ -1,5 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { getAllStays } from '../store/bookingStore';
+import { EnquiryContactSection } from '../components/shared/EnquiryContactSection';
+import { AboutSection } from '../features/traveler/AboutSection';
 import { GuestPassPreviewSection } from '../features/traveler/GuestPassPreviewSection';
 import { HostBridgeStrip } from '../features/traveler/HostBridgeStrip';
 import { PriceAnatomySection } from '../features/traveler/PriceAnatomySection';
@@ -160,6 +162,8 @@ export function TravelerHomePage() {
       <SafeBookingSteps />
       <GuestPassPreviewSection />
       <TravelerFaqSection />
+      <AboutSection />
+      <EnquiryContactSection />
       <HostBridgeStrip />
     </div>
   );

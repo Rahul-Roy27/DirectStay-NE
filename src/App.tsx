@@ -1,6 +1,8 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { RouteStub } from './components/layout/RouteStub';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { StayMicrositePage } from './pages/StayMicrositePage';
 import { TravelerHomePage } from './pages/TravelerHomePage';
 
 export function App() {
@@ -20,17 +22,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="/stay/:slug"
-            element={
-              <RouteStub
-                ticket="T-03"
-                track="Traveler B2C"
-                title="Dedicated Property Micro-Site"
-                description="Ticket T-03 builds the property gallery, room category selector, sticky 25%/75% ledger, and WhatsApp host modal."
-              />
-            }
-          />
+          <Route path="/stay/:slug" element={<StayMicrositePage />} />
           <Route
             path="/checkout"
             element={
@@ -75,7 +67,7 @@ export function App() {
               />
             }
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </AppShell>
     </BrowserRouter>

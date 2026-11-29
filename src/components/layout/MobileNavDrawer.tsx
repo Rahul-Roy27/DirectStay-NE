@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, X } from 'lucide-react';
+import { DirectStayLockup } from '../ui/BrandLogos';
 
 export interface NavItem {
   label: string;
@@ -59,9 +60,7 @@ export function MobileNavDrawer({
       <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between overflow-y-auto border-l border-[rgba(197,164,109,0.24)] bg-[#121211] p-6 text-[#F5F1E8]">
         <div className="flex flex-col gap-6">
           <div className="flex items-center justify-between border-b border-[rgba(197,164,109,0.24)] pb-4">
-            <span className="font-display text-[18px] font-semibold uppercase tracking-[2.5px] text-[#C5A46D]">
-              DIRECTSTAY NE
-            </span>
+            <DirectStayLockup crestSize={30} />
             <button
               ref={closeButtonRef}
               type="button"

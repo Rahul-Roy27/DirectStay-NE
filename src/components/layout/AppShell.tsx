@@ -8,19 +8,27 @@ interface AppShellProps {
   children: ReactNode;
 }
 
+let isFirstPageLoad = true;
+if (typeof window !== 'undefined') {
+  window.setTimeout(() => {
+    isFirstPageLoad = false;
+  }, 150);
+}
+
 export function AppShell({ children }: AppShellProps) {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const targetId = hash.slice(1);
-      const frame = window.requestAnimationFrame(() => {
-        scrollToSection(targetId, 64);
-      });
-      return () => window.cancelAnimationFrame(frame);
+    if (isFirstPageLoad || !hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      return undefined;
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    return undefined;
+
+    const targetId = hash.slice(1);
+    const frame = window.requestAnimationFrame(() => {
+      scrollToSection(targetId, 64);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
   return (

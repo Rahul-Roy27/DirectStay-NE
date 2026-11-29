@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
-import { DirectStayCrest } from '../ui/BrandLogos';
+import { DirectStayLockup } from '../ui/BrandLogos';
 import { MobileNavDrawer, type NavItem } from './MobileNavDrawer';
 
 const TRAVELER_NAV_ITEMS: NavItem[] = [
@@ -9,6 +9,8 @@ const TRAVELER_NAV_ITEMS: NavItem[] = [
   { label: 'Explore Stays', to: '/#stays' },
   { label: 'How It Works', to: '/#how-it-works' },
   { label: 'Guest Pass', to: '/#guest-pass' },
+  { label: 'About', to: '/#about' },
+  { label: 'Contact', to: '/#contact' },
 ];
 
 const HOST_NAV_ITEMS: NavItem[] = [
@@ -42,13 +44,10 @@ export function UnifiedNavbar() {
           {/* Left: Crest + Wordmark */}
           <Link
             to={isHostMode ? '/hosts' : '/'}
-            aria-label="DirectStay NE Home"
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2.5 rounded-[2px] py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] sm:justify-start"
+            aria-label="DirectStay Northeast Home"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[2px] py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] sm:justify-start"
           >
-            <DirectStayCrest size={26} />
-            <span className="hidden font-display text-[18px] font-semibold uppercase tracking-[2.5px] text-[#F5F1E8] whitespace-nowrap sm:inline">
-              DIRECTSTAY NE
-            </span>
+            <DirectStayLockup hideWordmarkOnMobile crestSize={34} />
           </Link>
 
           {/* Center: Mode Switcher Pill */}
