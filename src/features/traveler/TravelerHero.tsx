@@ -3,6 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { ResilientImage } from '../../components/ui/ResilientImage';
 import type { CircuitDestination, StayType } from '../../types/stay';
 import { gsap, useGSAP } from '../../utils/scroll';
+import { HeroVideoLoop } from './HeroVideoLoop';
 
 export type DestinationFilter = 'All' | CircuitDestination;
 export type StayTypeFilter = 'All' | StayType;
@@ -45,15 +46,13 @@ export function TravelerHero({
   onSearchSubmit,
 }: TravelerHeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [motionPaused, setMotionPaused] = useState(false);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced && videoRef.current) {
-      videoRef.current.pause();
+    if (prefersReduced) {
       setMotionPaused(true);
     }
   }, []);
@@ -76,18 +75,6 @@ export function TravelerHero({
     { scope: heroRef }
   );
 
-  const handleToggleMotion = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-      setMotionPaused(false);
-    } else {
-      video.pause();
-      setMotionPaused(true);
-    }
-  };
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSearchSubmit();
@@ -105,19 +92,8 @@ export function TravelerHero({
         className="hero-mountain-media pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       />
 
-      {/* Desktop Ambient Video (pauses automatically under prefers-reduced-motion) */}
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="hero-mountain-media pointer-events-none absolute inset-0 z-0 hidden h-full w-full object-cover md:block"
-      >
-        <source src="/videos/ne-green-hills.mp4" type="video/mp4" />
-      </video>
+      {/* Desktop Multi-Video Crossfade Loop */}
+      <HeroVideoLoop paused={motionPaused} />
 
       {/* Pine-Obsidian Scrim */}
       <div
@@ -231,7 +207,7 @@ export function TravelerHero({
       {/* Quiet Desktop Motion Toggle */}
       <button
         type="button"
-        onClick={handleToggleMotion}
+        onClick={() => setMotionPaused((prev) => !prev)}
         aria-label={motionPaused ? 'Play background video' : 'Pause background video'}
         className="absolute bottom-4 left-6 z-20 hidden min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[rgba(197,164,109,0.2)] bg-[#121211]/65 px-2.5 text-xs text-[#D4CEC3]/85 transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#F5F1E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] md:inline-flex"
       >

@@ -21,3 +21,6 @@ ui-references/
 AGENTS.md
 .agents/
 docs/
+
+# Oversized local video (>100 MB GitHub limit)
+public/videos/video3.mp4
