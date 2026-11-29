@@ -10,7 +10,7 @@ export function AboutSection() {
       metric: '0%',
       label: 'Host Booking Commission',
       detail:
-        'Properties keep 100% of their room tariff instead of losing 15.5%–23.6% to OTAs.',
+        'Properties keep 100% of their room tariff instead of losing 15.5%–23.6% to third-party booking apps (OTAs).',
     },
     {
       metric: '25%',
@@ -39,8 +39,8 @@ export function AboutSection() {
             Sikkim, and Tripura own their guest relationships without middlemen.
           </p>
           <p className="text-[15px] leading-[1.65] text-[#D4CEC3] md:text-base">
-            Our mission is to eliminate the 15.5%–23.6% OTA commission leak and the uncertainty of
-            unverified personal-UPI transfers. Travelers book at genuine host rates with a 25%
+            Our mission is to eliminate the 15.5%–23.6% booking-app commission leak and the uncertainty
+            of unverified personal-UPI transfers. Travelers book at genuine host rates with a 25%
             verified UPI lock, while hosts run check-ins, iCal sync, and GST billing on a flat
             monthly SaaS plan.
           </p>

@@ -2,7 +2,7 @@ const BOOKING_STEPS = [
   {
     number: '01',
     title: 'Compare & ask the host directly',
-    body: 'See the property’s real room tariff beside OTA rates. Message the owner directly on WhatsApp about room heaters, parking, road conditions, or early check-in—zero call centers.',
+    body: 'See the property’s real room rate beside typical booking app rates. Message the owner directly on WhatsApp about room heaters, parking, road conditions, or early check-in—zero call centers.',
   },
   {
     number: '02',
@@ -12,7 +12,7 @@ const BOOKING_STEPS = [
   {
     number: '03',
     title: 'Synced calendar & weather shift',
-    body: 'Every direct reservation sits live alongside MakeMyTrip and Airbnb iCal blocks—preventing double-bookings—and includes free date shifting during highway landslides.',
+    body: 'Every direct reservation sits live alongside External Booking Calendars (iCal)—preventing double-bookings—and includes free date shifting during highway landslides.',
   },
 ];
 

@@ -26,7 +26,7 @@ export function HostBridgeStrip() {
       >
         <div className="flex flex-col items-start gap-5 lg:col-span-6">
           <p className="font-display text-2xl font-semibold text-[#F5F1E8] md:text-[28px] md:leading-[1.2]">
-            Run a hotel, guesthouse, or homestay in Northeast India? Stop losing 23.6% to OTAs.
+            Run a hotel, guesthouse, or homestay in Northeast India? Stop losing 23.6% to third-party booking apps (OTAs).
           </p>
 
           <Link

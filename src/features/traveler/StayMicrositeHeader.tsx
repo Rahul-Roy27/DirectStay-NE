@@ -99,7 +99,7 @@ export function StayMicrositeHeader({ stay }: StayMicrositeHeaderProps) {
             </div>
 
             <span className="self-start rounded-[2px] border border-[#2F6F5E] bg-[#2F6F5E]/20 px-3 py-1.5 text-xs font-medium text-[#F5F1E8] whitespace-nowrap md:self-auto">
-              0% OTA markup · Direct rate
+              0% App Markup · Direct rate
             </span>
           </div>
 

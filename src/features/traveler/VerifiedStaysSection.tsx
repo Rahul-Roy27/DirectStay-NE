@@ -196,7 +196,7 @@ export function VerifiedStaysSection({
                     <div className="flex items-baseline justify-between gap-3">
                       <div>
                         <span className="block text-xs text-[#8C857B] line-through tabular-nums">
-                          OTA {formatINR(otaRate)}
+                          App rate {formatINR(otaRate)}
                         </span>
                         <span className="font-display text-[26px] font-semibold text-[#F5F1E8] tabular-nums">
                           {formatINR(directRate)}{' '}

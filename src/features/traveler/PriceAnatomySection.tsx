@@ -19,9 +19,9 @@ export function PriceAnatomySection() {
             Same Room. Same Host. Zero Middleman Cut.
           </h2>
           <p className="max-w-[62ch] text-[15px] leading-relaxed text-[#2A2E2B] md:text-base">
-            Under India’s 5% no-ITC GST rule on rooms under ₹7,500, OTAs create a 23.6% effective
-            commission drain—forcing hill properties to mark up app tariffs. DirectStay charges a
-            flat software fee so you book at the real room rate.
+            Under India’s 5% no-ITC GST rule on rooms under ₹7,500, third-party booking apps create
+            a 23.6% effective commission drain—forcing hill properties to mark up app rates.
+            DirectStay charges a flat software fee so you book at the real room rate.
           </p>
         </div>
 
@@ -33,18 +33,18 @@ export function PriceAnatomySection() {
           >
             <div className="flex items-center justify-between gap-3 border-b border-[#D4CEC3] pb-4">
               <span className="text-base font-medium text-[#121211]">Typical travel app</span>
-              <span className="text-xs text-[#8C857B]">MakeMyTrip / Goibibo / OTA</span>
+              <span className="text-xs text-[#8C857B]">Third-Party Travel Apps</span>
             </div>
 
             <div className="flex flex-col gap-3 text-[15px] md:text-base">
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[#2A2E2B]">Host base room tariff</span>
+                <span className="text-[#2A2E2B]">Host base room rate</span>
                 <span className="font-medium text-[#121211] tabular-nums">
                   {formatINR(directTariff)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[#2A2E2B]">OTA commission &amp; GST markup (23.6%)</span>
+                <span className="text-[#2A2E2B]">Booking app fee &amp; GST markup (23.6%)</span>
                 <span className="shrink-0 whitespace-nowrap rounded-[2px] border border-[#C04A3E]/40 bg-[#C04A3E]/10 px-2 py-0.5 text-xs font-medium text-[#C04A3E] tabular-nums">
                   + {formatINR(markup)}
                 </span>
@@ -74,7 +74,7 @@ export function PriceAnatomySection() {
 
             <div className="flex flex-col gap-3 text-[15px] md:text-base">
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[#D4CEC3]">Real direct tariff</span>
+                <span className="text-[#D4CEC3]">Real direct rate</span>
                 <span className="font-medium text-[#F5F1E8] tabular-nums">
                   {formatINR(directTariff)}
                 </span>

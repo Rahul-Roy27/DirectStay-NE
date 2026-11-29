@@ -194,7 +194,7 @@ export function TravelerHero({
             data-hero-item
             className="max-w-2xl font-display text-[34px] leading-[1.08] font-semibold tracking-tight text-[#F5F1E8] sm:text-[40px] md:text-[54px] md:leading-[1.05]"
           >
-            Book Northeast Stays Direct. Skip the 20% OTA Markup.
+            Book Northeast Stays Direct. Skip the 20% App Markup.
           </h1>
 
           <p
@@ -202,7 +202,7 @@ export function TravelerHero({
             className="max-w-xl text-[15px] leading-relaxed text-[#D4CEC3] md:text-lg"
           >
             Verified independent hotels, guesthouses, and homestays—booked directly with the host
-            at their real room tariff.
+            at their real room rate.
           </p>
         </div>
 
@@ -338,7 +338,7 @@ export function TravelerHero({
               0% Fee
             </span>
             <span className="mt-0.5 block text-[11px] text-[#D4CEC3] sm:text-xs">
-              Real host tariff
+              Real host rate
             </span>
           </div>
           <div>
@@ -351,7 +351,7 @@ export function TravelerHero({
           </div>
           <div>
             <span className="block text-[11px] font-semibold text-[#C5A46D] tabular-nums sm:text-xs">
-              75% Desk
+              75% At Stay
             </span>
             <span className="mt-0.5 block text-[11px] text-[#D4CEC3] sm:text-xs">
               Pay at check-in

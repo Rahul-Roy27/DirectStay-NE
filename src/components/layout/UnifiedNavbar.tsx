@@ -14,7 +14,7 @@ const TRAVELER_NAV_ITEMS: NavItem[] = [
 ];
 
 const HOST_NAV_ITEMS: NavItem[] = [
-  { label: 'OTA Calculator', to: '/hosts#calculator' },
+  { label: 'Fee Calculator', to: '/hosts#calculator' },
   { label: 'PMS Stage', to: '/hosts#pms-stage' },
   { label: 'Pricing', to: '/hosts#pricing' },
   { label: 'Demo PMS', to: '/dashboard' },

@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { RouteStub } from './components/layout/RouteStub';
+import { CheckoutPage } from './pages/CheckoutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { StayMicrositePage } from './pages/StayMicrositePage';
 import { TravelerHomePage } from './pages/TravelerHomePage';
@@ -23,17 +24,7 @@ export function App() {
             }
           />
           <Route path="/stay/:slug" element={<StayMicrositePage />} />
-          <Route
-            path="/checkout"
-            element={
-              <RouteStub
-                ticket="T-04"
-                track="Traveler B2C"
-                title="Fast 25% Verified UPI Checkout"
-                description="Ticket T-04 captures guest details, simulates verified 25% UPI advance confirmation, and writes directly to bookingStore."
-              />
-            }
-          />
+          <Route path="/checkout" element={<CheckoutPage />} />
           <Route
             path="/pass/:bookingId"
             element={

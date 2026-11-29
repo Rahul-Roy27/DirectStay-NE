@@ -28,9 +28,9 @@ const TRAVELER_FAQS: FaqItem[] = [
   },
   {
     id: 'ota-price-gap',
-    question: 'Why are MakeMyTrip and Airbnb rates ₹500–₹1,200/night higher for the same room?',
+    question: 'Why are typical travel app rates ₹500–₹1,200/night higher for the same room?',
     answer:
-      'Under India’s 5% no-ITC GST rule for rooms up to ₹7,500, OTAs charge ~20% commission plus 18% GST on that commission (23.6% effective drain), and Airbnb charges a 15.5% host-only fee. DirectStay charges 0% booking commission.',
+      'Under India’s 5% no-ITC GST rule for rooms up to ₹7,500, typical booking apps charge 15.5%–20% commission plus 18% GST on that commission (up to a 23.6% effective drain). DirectStay charges 0% booking commission.',
   },
 ];
 

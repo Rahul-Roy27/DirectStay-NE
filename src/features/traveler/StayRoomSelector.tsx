@@ -55,7 +55,7 @@ export function StayRoomSelector({ stay, selectedRoomId, onSelectRoom }: StayRoo
           <h2 className="font-display text-[28px] leading-[1.15] font-semibold text-[#121211]">
             Choose your room
           </h2>
-          <span className="text-xs font-medium text-[#8E734E]">Direct tariff · Zero OTA markup</span>
+          <span className="text-xs font-medium text-[#8E734E]">Direct rate · Zero booking app markup</span>
         </div>
 
         <div className="flex flex-col gap-4">
@@ -100,7 +100,7 @@ export function StayRoomSelector({ stay, selectedRoomId, onSelectRoom }: StayRoo
                 <div className="flex shrink-0 items-center justify-between gap-4 sm:flex-col sm:items-end">
                   <div className="text-left sm:text-right">
                     <span className="inline-block rounded-[2px] bg-[#C04A3E]/10 px-1.5 py-0.5 text-xs text-[#C04A3E] line-through tabular-nums">
-                      OTA {formatINR(room.otaRate)}
+                      App rate {formatINR(room.otaRate)}
                     </span>
                     <span className="mt-0.5 block font-display text-[22px] font-semibold text-[#121211] tabular-nums">
                       {formatINR(room.directRate)}{' '}

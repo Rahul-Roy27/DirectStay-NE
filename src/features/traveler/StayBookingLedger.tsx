@@ -153,7 +153,7 @@ export function StayBookingLedger({
         </div>
         {otaSavings > 0 ? (
           <div className="flex items-center justify-between">
-            <span className="text-[#D4CEC3]">Direct savings vs. OTAs</span>
+            <span className="text-[#D4CEC3]">Saved vs. Booking Apps</span>
             <span className="rounded-[2px] bg-[#2F6F5E] px-2 py-0.5 text-xs font-medium text-[#F5F1E8] tabular-nums">
               − {formatINR(otaSavings)}
             </span>
