@@ -16,3 +16,8 @@ Thumbs.db
 
 # Temporary UI/UX reference screenshots (not bundled or committed)
 ui-references/
+
+# Internal AI rules & planning docs (kept local only)
+AGENTS.md
+.agents/
+docs/
