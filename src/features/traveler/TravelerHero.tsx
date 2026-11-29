@@ -1,0 +1,214 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Pause, Play } from 'lucide-react';
+import { ResilientImage } from '../../components/ui/ResilientImage';
+import type { CircuitDestination, StayType } from '../../types/stay';
+
+export type DestinationFilter = 'All' | CircuitDestination;
+export type StayTypeFilter = 'All' | StayType;
+
+interface TravelerHeroProps {
+  destination: DestinationFilter;
+  stayType: StayTypeFilter;
+  nights: number;
+  onDestinationChange: (value: DestinationFilter) => void;
+  onStayTypeChange: (value: StayTypeFilter) => void;
+  onNightsChange: (value: number) => void;
+  onSearchSubmit: () => void;
+}
+
+const DESTINATIONS: DestinationFilter[] = [
+  'All',
+  'Kohima',
+  'Khonoma',
+  'Gangtok',
+  'Pelling',
+  'Shillong',
+  'Lachung',
+];
+
+const STAY_TYPES: StayTypeFilter[] = [
+  'All',
+  'Boutique Hotel',
+  'Heritage Homestay',
+  'Eco Lodge',
+  'Mountain Retreat',
+];
+
+export function TravelerHero({
+  destination,
+  stayType,
+  nights,
+  onDestinationChange,
+  onStayTypeChange,
+  onNightsChange,
+  onSearchSubmit,
+}: TravelerHeroProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced && videoRef.current) {
+      videoRef.current.pause();
+      setMotionPaused(true);
+    }
+  }, []);
+
+  const handleToggleMotion = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setMotionPaused(false);
+    } else {
+      video.pause();
+      setMotionPaused(true);
+    }
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onSearchSubmit();
+  };
+
+  return (
+    <section className="relative overflow-hidden border-b border-[rgba(197,164,109,0.2)] bg-[#121211] px-5 pt-16 pb-16 text-[#F5F1E8] md:px-6 md:pt-24 md:pb-24">
+      {/* Static Mountain Fallback Image */}
+      <ResilientImage
+        src="/images/stays/crescent-kohima.jpg"
+        alt="Mist-covered green mountains in Northeast India overlooking a timber hillside stay"
+        className="hero-mountain-media pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+      />
+
+      {/* Desktop Ambient Video (pauses automatically under prefers-reduced-motion) */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="hero-mountain-media pointer-events-none absolute inset-0 z-0 hidden h-full w-full object-cover md:block"
+      >
+        <source src="/videos/ne-green-hills.mp4" type="video/mp4" />
+      </video>
+
+      {/* Pine-Obsidian Scrim */}
+      <div
+        aria-hidden="true"
+        className="hero-mountain-scrim pointer-events-none absolute inset-0 z-[1]"
+      />
+
+      <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center gap-6 text-center md:gap-8">
+        <span className="inline-flex items-center rounded-[999px] border border-[rgba(197,164,109,0.4)] bg-[#121211]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C5A46D] md:text-xs">
+          DIRECT BOOKING · KOHIMA · GANGTOK · PELLING · SHILLONG
+        </span>
+
+        <h1 className="max-w-3xl font-display text-[36px] leading-[1.1] font-semibold tracking-tight text-[#F5F1E8] md:text-[56px] md:leading-[1.06]">
+          Book Northeast Stays Direct. Skip the 20% OTA Markup.
+        </h1>
+
+        <p className="max-w-2xl text-[15px] leading-relaxed text-[#D4CEC3] md:text-lg">
+          Verified independent hotels, guesthouses, and homestays—booked directly with the host at
+          their real room tariff.
+        </p>
+
+        {/* Warm Ivory Search Bar */}
+        <form
+          onSubmit={handleSubmit}
+          className="grid w-full grid-cols-1 items-end gap-3 rounded-[4px] border border-[rgba(197,164,109,0.4)] bg-[#F5F1E8] p-4 text-left text-[#121211] sm:grid-cols-2 md:gap-4 md:p-5 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-4">
+            <label
+              htmlFor="hero-destination"
+              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2A2E2B]"
+            >
+              Destination
+            </label>
+            <select
+              id="hero-destination"
+              value={destination}
+              onChange={(e) => onDestinationChange(e.target.value as DestinationFilter)}
+              className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-[#F5F1E8] px-3 text-base text-[#121211] focus:border-[#121211] focus:outline-2 focus:outline-offset-2 focus:outline-[#121211]"
+            >
+              {DESTINATIONS.map((item) => (
+                <option key={item} value={item}>
+                  {item === 'All' ? 'All Northeast' : item}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="lg:col-span-3">
+            <label
+              htmlFor="hero-stay-type"
+              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2A2E2B]"
+            >
+              Stay Type
+            </label>
+            <select
+              id="hero-stay-type"
+              value={stayType}
+              onChange={(e) => onStayTypeChange(e.target.value as StayTypeFilter)}
+              className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-[#F5F1E8] px-3 text-base text-[#121211] focus:border-[#121211] focus:outline-2 focus:outline-offset-2 focus:outline-[#121211]"
+            >
+              {STAY_TYPES.map((item) => (
+                <option key={item} value={item}>
+                  {item === 'All' ? 'All Stays' : item}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="lg:col-span-2">
+            <label
+              htmlFor="hero-nights"
+              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2A2E2B]"
+            >
+              Nights
+            </label>
+            <select
+              id="hero-nights"
+              value={nights}
+              onChange={(e) => onNightsChange(Number(e.target.value) || 2)}
+              className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-[#F5F1E8] px-3 text-base text-[#121211] tabular-nums focus:border-[#121211] focus:outline-2 focus:outline-offset-2 focus:outline-[#121211]"
+            >
+              {[1, 2, 3, 4, 5, 6, 7].map((count) => (
+                <option key={count} value={count}>
+                  {count} {count === 1 ? 'Night' : 'Nights'}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="lg:col-span-3">
+            <button
+              type="submit"
+              className="inline-flex h-12 min-h-[44px] w-full items-center justify-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] whitespace-nowrap transition-colors duration-200 hover:bg-[#D4B682] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211]"
+            >
+              Show Direct Rates
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Quiet Desktop Motion Toggle */}
+      <button
+        type="button"
+        onClick={handleToggleMotion}
+        aria-label={motionPaused ? 'Play background video' : 'Pause background video'}
+        className="absolute bottom-4 left-6 z-20 hidden min-h-[44px] items-center gap-1.5 px-2 text-xs text-[#8C857B] transition-colors duration-200 hover:text-[#F5F1E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] md:inline-flex"
+      >
+        {motionPaused ? (
+          <Play className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+        <span>{motionPaused ? 'Play motion' : 'Pause motion'}</span>
+      </button>
+    </section>
+  );
+}

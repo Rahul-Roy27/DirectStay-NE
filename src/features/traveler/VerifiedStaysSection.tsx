@@ -1,0 +1,199 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
+import { ResilientImage } from '../../components/ui/ResilientImage';
+import type { Stay } from '../../types/stay';
+import { formatINR } from '../../utils/format';
+import type { DestinationFilter } from './TravelerHero';
+
+interface VerifiedStaysSectionProps {
+  stays: Stay[];
+  activeDestination: DestinationFilter;
+  nights: number;
+  onSelectDestination: (destination: DestinationFilter) => void;
+  onResetFilters: () => void;
+}
+
+const CITY_PILLS: DestinationFilter[] = [
+  'All',
+  'Kohima',
+  'Khonoma',
+  'Gangtok',
+  'Pelling',
+  'Shillong',
+  'Lachung',
+];
+
+export function VerifiedStaysSection({
+  stays,
+  activeDestination,
+  nights,
+  onSelectDestination,
+  onResetFilters,
+}: VerifiedStaysSectionProps) {
+  return (
+    <section
+      id="stays"
+      className="scroll-mt-20 border-b border-[rgba(197,164,109,0.2)] bg-[#121211] py-14 text-[#F5F1E8] md:py-24"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 md:px-6">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="flex flex-col gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C5A46D] md:text-xs">
+              02 / CURATED VERIFIED STAYS
+            </span>
+            <h2 className="font-display text-[30px] leading-[1.15] font-semibold text-[#F5F1E8] md:text-[40px] md:leading-[1.12]">
+              Book Directly With Verified Hosts.
+            </h2>
+          </div>
+
+          <span className="text-sm text-[#D4CEC3] tabular-nums">
+            Showing {stays.length} verified {stays.length === 1 ? 'stay' : 'stays'} · {nights}{' '}
+            {nights === 1 ? 'night' : 'nights'}
+          </span>
+        </div>
+
+        {/* Horizontal Scrollable City Filter Pills */}
+        <div
+          role="tablist"
+          aria-label="Filter Stays by Destination"
+          className="no-scrollbar mb-6 flex gap-2 overflow-x-auto border-b border-[rgba(197,164,109,0.2)] pb-6"
+        >
+          {CITY_PILLS.map((city) => {
+            const isActive = activeDestination === city;
+            return (
+              <button
+                key={city}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => onSelectDestination(city)}
+                className={`min-h-[44px] shrink-0 rounded-[999px] px-4 text-sm whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
+                  isActive
+                    ? 'bg-[#C5A46D] font-semibold text-[#121211]'
+                    : 'border border-[rgba(197,164,109,0.3)] font-medium text-[#D4CEC3] hover:border-[#C5A46D] hover:text-[#F5F1E8]'
+                }`}
+              >
+                {city}
+              </button>
+            );
+          })}
+        </div>
+
+        {stays.length === 0 ? (
+          <div className="flex flex-col items-start gap-4 rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#1A1A18] p-8">
+            <p className="font-display text-2xl font-semibold text-[#F5F1E8]">
+              No stays match that combination yet.
+            </p>
+            <p className="text-sm text-[#D4CEC3]">
+              Try viewing all stay categories or switching to another Northeast circuit.
+            </p>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] transition-colors duration-200 hover:bg-[#D4B682]"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {stays.map((stay) => {
+              const primaryRoom = stay.rooms[0];
+              const directRate = primaryRoom?.directRate ?? 3600;
+              const otaRate = primaryRoom?.otaRate ?? 4450;
+              const savedPerNight = Math.max(0, otaRate - directRate);
+              const totalDirect = directRate * nights;
+              const totalSaved = savedPerNight * nights;
+
+              return (
+                <article
+                  key={stay.id}
+                  className="flex flex-col justify-between overflow-hidden rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#1A1A18] transition-colors duration-200 hover:border-[#C5A46D]"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A2E2B]">
+                      <ResilientImage
+                        src={stay.heroImage}
+                        alt={`${stay.name} in ${stay.destination}, ${stay.state}`}
+                        fallbackLabel={stay.destination}
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="absolute top-3 left-3 rounded-[999px] bg-[#2F6F5E] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F5F1E8] tabular-nums">
+                        SAVE {formatINR(savedPerNight)}/NT
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-3 p-5">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C5A46D]">
+                            {stay.type}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-[999px] bg-[#2F6F5E] px-2 py-0.5 text-[11px] font-medium text-[#F5F1E8]">
+                            <Check className="h-3 w-3 stroke-[2]" aria-hidden="true" />
+                            <span>Verified Host</span>
+                          </span>
+                        </div>
+                        <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#F5F1E8]">
+                          {stay.name}
+                        </h3>
+                        <p className="text-sm text-[#D4CEC3]">
+                          {stay.destination}, {stay.state} ·{' '}
+                          <span className="tabular-nums">{stay.elevationMeters}m</span>
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {stay.amenities.slice(0, 3).map((amenity) => (
+                          <span
+                            key={amenity}
+                            className="rounded-[2px] border border-[rgba(197,164,109,0.2)] bg-[#121211] px-2.5 py-0.5 text-xs text-[#D4CEC3]"
+                          >
+                            {amenity}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-3 border-t border-[rgba(197,164,109,0.18)] px-5 pt-3 pb-5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <div>
+                        <span className="block text-xs text-[#8C857B] line-through tabular-nums">
+                          OTA {formatINR(otaRate)}
+                        </span>
+                        <span className="font-display text-[26px] font-semibold text-[#F5F1E8] tabular-nums">
+                          {formatINR(directRate)}{' '}
+                          <span className="font-sans text-xs font-normal text-[#D4CEC3]">
+                            / night
+                          </span>
+                        </span>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
+                          {nights} nt total: {formatINR(totalDirect)}
+                        </span>
+                        <span className="text-xs font-medium text-[#2F6F5E] tabular-nums">
+                          Save {formatINR(totalSaved)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <Link
+                      to={`/stay/${stay.slug}?nights=${nights}`}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-[rgba(197,164,109,0.45)] px-4 text-sm font-semibold text-[#C5A46D] transition-colors duration-200 hover:bg-[#C5A46D] hover:text-[#121211] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
+                    >
+                      <span>View Rooms &amp; Book Direct</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

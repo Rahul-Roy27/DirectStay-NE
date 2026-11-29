@@ -1,23 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { RouteStub } from './components/layout/RouteStub';
+import { TravelerHomePage } from './pages/TravelerHomePage';
 
 export function App() {
   return (
     <BrowserRouter>
       <AppShell>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <RouteStub
-                ticket="T-02"
-                track="Traveler B2C"
-                title="Traveler Landing Page"
-                description="Shared Layout Shell (T-01) is active. Next ticket T-02 builds the 7-section B2C landing experience with live destination, stay type, and nights filtering."
-              />
-            }
-          />
+          <Route path="/" element={<TravelerHomePage />} />
           <Route
             path="/hosts"
             element={

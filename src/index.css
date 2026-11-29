@@ -29,6 +29,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  ::selection {
+    background-color: #C5A46D;
+    color: #121211;
+  }
+
   h1,
   h2,
   h3,
@@ -49,6 +54,15 @@
   font-feature-settings: "tnum" 1;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .hero-mountain-media {
   filter: saturate(0.88) contrast(1.08) brightness(0.78);
 }
@@ -56,8 +70,17 @@
 .hero-mountain-scrim {
   background: linear-gradient(
     180deg,
-    rgba(18, 18, 17, 0.62) 0%,
-    rgba(24, 34, 29, 0.48) 45%,
+    rgba(18, 18, 17, 0.72) 0%,
+    rgba(24, 34, 29, 0.5) 48%,
     rgba(18, 18, 17, 0.92) 100%
   );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
