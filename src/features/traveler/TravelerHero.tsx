@@ -74,7 +74,7 @@ export function TravelerHero({
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-[rgba(197,164,109,0.2)] bg-[#121211] px-5 pt-16 pb-16 text-[#F5F1E8] md:px-6 md:pt-24 md:pb-24">
+    <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center overflow-hidden border-b border-[rgba(197,164,109,0.2)] bg-[#121211] px-5 pt-12 pb-16 text-[#F5F1E8] md:min-h-[calc(100svh-4rem)] md:px-6 md:pt-16 md:pb-20">
       {/* Static Mountain Fallback Image */}
       <ResilientImage
         src="/images/stays/crescent-kohima.jpg"
