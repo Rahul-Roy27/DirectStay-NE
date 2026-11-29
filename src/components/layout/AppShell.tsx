@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { scrollToSection } from '../../utils/scroll';
 import { Footer } from './Footer';
 import { UnifiedNavbar } from './UnifiedNavbar';
 
@@ -13,13 +14,13 @@ export function AppShell({ children }: AppShellProps) {
   useEffect(() => {
     if (hash) {
       const targetId = hash.slice(1);
-      const element = document.getElementById(targetId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      const frame = window.requestAnimationFrame(() => {
+        scrollToSection(targetId, 64);
+      });
+      return () => window.cancelAnimationFrame(frame);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
+    return undefined;
   }, [pathname, hash]);
 
   return (

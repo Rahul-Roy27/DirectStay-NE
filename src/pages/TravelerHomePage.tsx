@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { getAllStays } from '../store/bookingStore';
 import { GuestPassPreviewSection } from '../features/traveler/GuestPassPreviewSection';
 import { HostBridgeStrip } from '../features/traveler/HostBridgeStrip';
@@ -11,8 +11,10 @@ import {
 } from '../features/traveler/TravelerHero';
 import { TravelerFaqSection } from '../features/traveler/TravelerFaqSection';
 import { VerifiedStaysSection } from '../features/traveler/VerifiedStaysSection';
+import { gsap, scrollToSection, ScrollTrigger, useGSAP } from '../utils/scroll';
 
 export function TravelerHomePage() {
+  const pageRef = useRef<HTMLDivElement | null>(null);
   const [destination, setDestination] = useState<DestinationFilter>('All');
   const [stayType, setStayType] = useState<StayTypeFilter>('All');
   const [nights, setNights] = useState<number>(2);
@@ -30,9 +32,44 @@ export function TravelerHomePage() {
     [allStays, destination, stayType]
   );
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const targets = gsap.utils.toArray<HTMLElement>('[data-gsap-reveal]');
+        gsap.set(targets, { autoAlpha: 0, y: 18 });
+
+        ScrollTrigger.batch(targets, {
+          start: 'top 86%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: 'power2.out',
+              overwrite: true,
+              clearProps: 'transform,opacity,visibility',
+            });
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: pageRef }
+  );
+
+  useGSAP(
+    () => {
+      ScrollTrigger.refresh();
+    },
+    { scope: pageRef, dependencies: [filteredStays.length, destination, stayType] }
+  );
+
   const handleSearchSubmit = () => {
-    const staysElement = document.getElementById('stays');
-    staysElement?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('stays', 64);
   };
 
   const handleResetFilters = () => {
@@ -41,7 +78,7 @@ export function TravelerHomePage() {
   };
 
   return (
-    <>
+    <div ref={pageRef}>
       <TravelerHero
         destination={destination}
         stayType={stayType}
@@ -63,6 +100,6 @@ export function TravelerHomePage() {
       <GuestPassPreviewSection />
       <TravelerFaqSection />
       <HostBridgeStrip />
-    </>
+    </div>
   );
 }

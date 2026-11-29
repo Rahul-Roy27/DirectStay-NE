@@ -38,18 +38,18 @@ export function TravelerFaqSection() {
   const [openId, setOpenId] = useState<string | null>(TRAVELER_FAQS[0].id);
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-[#F5F1E8] py-14 text-[#121211] md:py-24">
+    <section id="faq" className="scroll-mt-20 bg-[#F5F1E8] py-16 text-[#121211] md:py-24">
       <div className="mx-auto max-w-[900px] px-5 md:px-6">
-        <div className="mb-10 flex flex-col gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8E734E] md:text-xs">
-            05 / HILL-TRAVEL FAQ
+        <div data-gsap-reveal className="mb-10 flex flex-col gap-2">
+          <span className="text-xs font-medium tracking-[0.04em] text-[#8E734E]">
+            05 · Hill-travel FAQ
           </span>
           <h2 className="font-display text-[30px] leading-[1.15] font-semibold text-[#121211] md:text-[40px] md:leading-[1.12]">
             Practical Answers Before You Book.
           </h2>
         </div>
 
-        <div className="divide-y divide-[#D4CEC3] border-y border-[#D4CEC3]">
+        <div data-gsap-reveal className="divide-y divide-[#D4CEC3] border-y border-[#D4CEC3]">
           {TRAVELER_FAQS.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -62,7 +62,7 @@ export function TravelerFaqSection() {
                   onClick={() => setOpenId(isOpen ? null : item.id)}
                   className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211]"
                 >
-                  <span className="text-base font-semibold text-[#121211]">{item.question}</span>
+                  <span className="text-base font-medium text-[#121211]">{item.question}</span>
                   <span className="shrink-0 text-[#121211]">
                     {isOpen ? (
                       <Minus className="h-4 w-4" aria-hidden="true" />

@@ -19,13 +19,13 @@ export function GuestPassPreviewSection() {
   return (
     <section
       id="guest-pass"
-      className="scroll-mt-20 border-b border-[rgba(197,164,109,0.2)] bg-[#121211] py-14 text-[#F5F1E8] md:py-24"
+      className="scroll-mt-20 border-b border-[rgba(197,164,109,0.2)] bg-[#121211] py-16 text-[#F5F1E8] md:py-24"
     >
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-5 md:px-6 lg:grid-cols-12">
         {/* Left Column */}
-        <div className="flex flex-col gap-5 lg:col-span-6">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C5A46D] md:text-xs">
-            04 / INCLUDED WITH EVERY BOOKING
+        <div data-gsap-reveal className="flex flex-col gap-5 lg:col-span-6">
+          <span className="text-xs font-medium tracking-[0.04em] text-[#C5A46D]">
+            04 · Included with every booking
           </span>
           <h2 className="font-display text-[30px] leading-[1.15] font-semibold text-[#F5F1E8] md:text-[40px] md:leading-[1.12]">
             Your Trip Starts the Moment You Book.
@@ -34,11 +34,11 @@ export function GuestPassPreviewSection() {
           <ul className="flex flex-col gap-4 pt-2">
             <li className="flex items-start gap-3">
               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[999px] bg-[#2F6F5E] text-[#F5F1E8]">
-                <Check className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 stroke-[1.75]" aria-hidden="true" />
               </span>
               <div>
-                <strong className="block text-base font-semibold text-[#F5F1E8]">
-                  Instant QR Check-In &amp; 5%/18% GST Receipt
+                <strong className="block text-base font-medium text-[#F5F1E8]">
+                  Instant QR check-in &amp; 5%/18% GST receipt
                 </strong>
                 <span className="text-sm text-[#D4CEC3]">
                   Skip lobby paperwork with pre-verified 25% UPI advance records and printable GST
@@ -48,11 +48,11 @@ export function GuestPassPreviewSection() {
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[999px] bg-[#2F6F5E] text-[#F5F1E8]">
-                <Check className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 stroke-[1.75]" aria-hidden="true" />
               </span>
               <div>
-                <strong className="block text-base font-semibold text-[#F5F1E8]">
-                  Real State Entry Permit Checklists
+                <strong className="block text-base font-medium text-[#F5F1E8]">
+                  Real state entry permit checklists
                 </strong>
                 <span className="text-sm text-[#D4CEC3]">
                   Interactive ILP, Nathula, and North Sikkim checklists tailored to your destination.
@@ -61,11 +61,11 @@ export function GuestPassPreviewSection() {
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[999px] bg-[#2F6F5E] text-[#F5F1E8]">
-                <Check className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 stroke-[1.75]" aria-hidden="true" />
               </span>
               <div>
-                <strong className="block text-base font-semibold text-[#F5F1E8]">
-                  Host-Vetted Local Food &amp; Cab Contacts
+                <strong className="block text-base font-medium text-[#F5F1E8]">
+                  Host-vetted local food &amp; cab contacts
                 </strong>
                 <span className="text-sm text-[#D4CEC3]">
                   Direct Sumo/Innova driver contacts and neighborhood dining spots curated by your
@@ -78,19 +78,22 @@ export function GuestPassPreviewSection() {
           <div className="pt-2">
             <Link
               to="/pass/DNE-KHM-1042"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[rgba(197,164,109,0.45)] px-4 text-sm font-semibold text-[#C5A46D] transition-colors duration-200 hover:bg-[#C5A46D] hover:text-[#121211]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[rgba(197,164,109,0.45)] px-4 text-sm font-semibold text-[#C5A46D] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[#C5A46D] hover:text-[#121211] active:scale-[0.99]"
             >
-              <span>Inspect Live Sample Guest Pass</span>
+              <span>Inspect live sample Guest Pass</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
         {/* Right Column: Interactive Warm Ivory Guest Pass Preview */}
-        <div className="flex flex-col gap-5 rounded-[4px] border border-[#C5A46D] bg-[#F5F1E8] p-5 text-[#121211] md:p-6 lg:col-span-6">
+        <div
+          data-gsap-reveal
+          className="flex flex-col gap-5 rounded-[4px] border border-[#C5A46D] bg-[#F5F1E8] p-5 text-[#121211] md:p-6 lg:col-span-6"
+        >
           <div className="flex items-center justify-between border-b border-[#D4CEC3] pb-3">
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2F6F5E]">
+              <span className="block text-xs font-medium text-[#2F6F5E]">
                 Verified Digital Guest Pass
               </span>
               <span className="text-base font-semibold text-[#121211] tabular-nums">
@@ -104,8 +107,8 @@ export function GuestPassPreviewSection() {
 
           {/* Interactive Permit Tabs */}
           <div className="flex flex-col gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2A2E2B]">
-              Interactive Permit Checklist
+            <span className="text-xs font-medium text-[#2A2E2B]">
+              Interactive permit checklist
             </span>
             <div
               role="tablist"
@@ -148,8 +151,8 @@ export function GuestPassPreviewSection() {
 
           {/* Local Host Picks */}
           <div className="flex flex-col gap-2 border-t border-[#D4CEC3] pt-4">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2A2E2B]">
-              Host-Vetted Local Picks (Kohima)
+            <span className="text-xs font-medium text-[#2A2E2B]">
+              Host-vetted local picks (Kohima)
             </span>
             {samplePicks.map((pick, idx) => (
               <div

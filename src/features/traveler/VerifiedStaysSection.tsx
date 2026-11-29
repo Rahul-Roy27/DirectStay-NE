@@ -33,13 +33,16 @@ export function VerifiedStaysSection({
   return (
     <section
       id="stays"
-      className="scroll-mt-20 border-b border-[rgba(197,164,109,0.2)] bg-[#121211] py-14 text-[#F5F1E8] md:py-24"
+      className="scroll-mt-20 border-b border-[rgba(197,164,109,0.2)] bg-[#121211] py-16 text-[#F5F1E8] md:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-5 md:px-6">
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div
+          data-gsap-reveal
+          className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end"
+        >
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C5A46D] md:text-xs">
-              02 / CURATED VERIFIED STAYS
+            <span className="text-xs font-medium tracking-[0.04em] text-[#C5A46D]">
+              02 · Curated verified stays
             </span>
             <h2 className="font-display text-[30px] leading-[1.15] font-semibold text-[#F5F1E8] md:text-[40px] md:leading-[1.12]">
               Book Directly With Verified Hosts.
@@ -67,7 +70,7 @@ export function VerifiedStaysSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectDestination(city)}
-                className={`min-h-[44px] shrink-0 rounded-[999px] px-4 text-sm whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
+                className={`min-h-[44px] shrink-0 rounded-[999px] px-4 text-sm whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
                   isActive
                     ? 'bg-[#C5A46D] font-semibold text-[#121211]'
                     : 'border border-[rgba(197,164,109,0.3)] font-medium text-[#D4CEC3] hover:border-[#C5A46D] hover:text-[#F5F1E8]'
@@ -90,7 +93,7 @@ export function VerifiedStaysSection({
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] transition-colors duration-200 hover:bg-[#D4B682]"
+              className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99]"
             >
               Reset Filters
             </button>
@@ -108,7 +111,9 @@ export function VerifiedStaysSection({
               return (
                 <article
                   key={stay.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#1A1A18] transition-colors duration-200 hover:border-[#C5A46D]"
+                  data-gsap-reveal
+                  data-gsap-card
+                  className="flex flex-col justify-between overflow-hidden rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#1A1A18] transition-colors duration-200 ease-out hover:border-[#C5A46D]"
                 >
                   <div>
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A2E2B]">
@@ -118,20 +123,20 @@ export function VerifiedStaysSection({
                         fallbackLabel={stay.destination}
                         className="h-full w-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 rounded-[999px] bg-[#2F6F5E] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F5F1E8] tabular-nums">
-                        SAVE {formatINR(savedPerNight)}/NT
+                      <span className="absolute top-3 left-3 rounded-[999px] bg-[#2F6F5E] px-2.5 py-1 text-xs font-medium text-[#F5F1E8] tabular-nums">
+                        Save {formatINR(savedPerNight)}/nt
                       </span>
                     </div>
 
                     <div className="flex flex-col gap-3 p-5">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C5A46D]">
+                          <span className="text-xs font-medium text-[#C5A46D]">
                             {stay.type}
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-[999px] bg-[#2F6F5E] px-2 py-0.5 text-[11px] font-medium text-[#F5F1E8]">
-                            <Check className="h-3 w-3 stroke-[2]" aria-hidden="true" />
-                            <span>Verified Host</span>
+                          <span className="inline-flex items-center gap-1 rounded-[999px] bg-[#2F6F5E] px-2 py-0.5 text-xs font-medium text-[#F5F1E8]">
+                            <Check className="h-3 w-3 stroke-[1.75]" aria-hidden="true" />
+                            <span>Verified host</span>
                           </span>
                         </div>
                         <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#F5F1E8]">
@@ -182,7 +187,7 @@ export function VerifiedStaysSection({
 
                     <Link
                       to={`/stay/${stay.slug}?nights=${nights}`}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-[rgba(197,164,109,0.45)] px-4 text-sm font-semibold text-[#C5A46D] transition-colors duration-200 hover:bg-[#C5A46D] hover:text-[#121211] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-[rgba(197,164,109,0.45)] px-4 text-sm font-semibold text-[#C5A46D] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[#C5A46D] hover:text-[#121211] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
                     >
                       <span>View Rooms &amp; Book Direct</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
