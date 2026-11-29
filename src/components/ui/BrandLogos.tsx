@@ -4,82 +4,68 @@ interface LogoProps {
 }
 
 /**
- * Architectural twin-peak mountain crest emblem in Champagne Gold (#C5A46D).
+ * Architectural mountain-shield crest emblem in Champagne Gold (#C5A46D).
  */
 export function DirectStayCrest({ className = '', size = 32 }: LogoProps) {
   return (
     <svg
       width={size}
-      height={size}
-      viewBox="0 0 36 36"
+      height={Math.round(size * 1.125)}
+      viewBox="0 0 64 72"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <rect
-        x="1.5"
-        y="1.5"
-        width="33"
-        height="33"
-        rx="2"
+      <path
+        d="M4 28L32 5L60 28"
         stroke="#C5A46D"
-        strokeWidth="1.5"
+        strokeWidth="2.4"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
       />
       <path
-        d="M6.5 25.5L14.2 12.5L19.4 20.8L23.5 15.2L29.5 25.5H6.5Z"
+        d="M11 23V44C11 55 21 63 32 67C43 63 53 55 53 44V23"
         stroke="#C5A46D"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        strokeWidth="2.2"
       />
       <path
-        d="M11.5 25.5L15.6 19.2L19.4 25.5"
+        d="M15 36L26 24L35 33L42 27L50 36"
         stroke="#C5A46D"
-        strokeWidth="1.25"
-        strokeLinejoin="round"
-        strokeOpacity="0.72"
+        strokeWidth="2"
+        strokeLinejoin="miter"
       />
-      <circle cx="25.5" cy="9.5" r="1.5" fill="#C5A46D" />
+      <path d="M20 59L47 35" stroke="#C5A46D" strokeWidth="2.2" />
+      <path d="M26 63L51 41" stroke="#C5A46D" strokeWidth="2" />
     </svg>
   );
 }
 
 /**
- * Compact square DNE architectural monogram in Champagne Gold (#C5A46D)
- * for guest pass badges, receipts, and compact headers.
+ * Compact DN architectural monogram in Champagne Gold (#C5A46D)
+ * for footers, guest pass badges, and GST invoice stamps.
  */
 export function DneMonogram({ className = '', size = 28 }: LogoProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <rect
-        x="1"
-        y="1"
-        width="30"
-        height="30"
-        rx="2"
-        fill="#1A1A18"
+      <path
+        d="M8 10H20C27 10 31 15 31 24C31 33 27 38 20 38H8V10Z"
         stroke="#C5A46D"
-        strokeWidth="1.25"
+        strokeWidth="2.6"
       />
       <path
-        d="M6 21L12.5 11L17.5 18.5L21 13.5L26 21H6Z"
+        d="M23 38V10L39 38V10"
         stroke="#C5A46D"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M6 24.5H26"
-        stroke="#C5A46D"
-        strokeWidth="1.2"
-        strokeOpacity="0.65"
+        strokeWidth="2.6"
+        strokeLinejoin="miter"
       />
     </svg>
   );

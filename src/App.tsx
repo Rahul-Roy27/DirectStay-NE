@@ -1,89 +1,92 @@
-import { BrowserRouter } from 'react-router-dom';
-import { DirectStayCrest, DneMonogram } from './components/ui/BrandLogos';
-import { ResilientImage } from './components/ui/ResilientImage';
-import { STATE_PERMIT_GUIDES } from './data/permits';
-import { getAllStays, getBookings } from './store/bookingStore';
-import { formatINR, getGstRate } from './utils/format';
-
-function FoundationCheck() {
-  const stays = getAllStays();
-  const bookings = getBookings();
-  const permitStates = Object.keys(STATE_PERMIT_GUIDES).length;
-
-  return (
-    <main className="min-h-screen bg-[#121211] text-[#F5F1E8] px-6 py-12 flex items-center justify-center">
-      <section className="w-full max-w-2xl rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#1A1A18] p-8">
-        <div className="flex items-center justify-between gap-4 border-b border-[rgba(197,164,109,0.24)] pb-6">
-          <div className="flex items-center gap-3">
-            <DirectStayCrest size={36} />
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C5A46D]">
-                Ticket T-00 Verified
-              </p>
-              <h1 className="font-display text-3xl font-semibold tracking-tight text-[#F5F1E8]">
-                DirectStay NE — Foundation Ready
-              </h1>
-            </div>
-          </div>
-          <DneMonogram size={32} />
-        </div>
-
-        <p className="mt-5 text-sm leading-relaxed text-[#D4CEC3]">
-          {stays.length} Stays &amp; BookingStore Loaded ({bookings.length} seeded reservations,{' '}
-          {permitStates} state permit checklists).
-        </p>
-
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-[2px] border border-[rgba(197,164,109,0.24)] bg-[#121211] p-4">
-            <p className="text-[11px] uppercase tracking-[0.08em] text-[#8C857B]">Seeded Stays</p>
-            <p className="mt-1 text-2xl font-semibold text-[#F5F1E8] tabular-nums">
-              {stays.length}
-            </p>
-          </div>
-          <div className="rounded-[2px] border border-[rgba(197,164,109,0.24)] bg-[#121211] p-4">
-            <p className="text-[11px] uppercase tracking-[0.08em] text-[#8C857B]">
-              BookingStore Rows
-            </p>
-            <p className="mt-1 text-2xl font-semibold text-[#2F6F5E] tabular-nums">
-              {bookings.length}
-            </p>
-          </div>
-          <div className="rounded-[2px] border border-[rgba(197,164,109,0.24)] bg-[#121211] p-4">
-            <p className="text-[11px] uppercase tracking-[0.08em] text-[#8C857B]">
-              Sample Tariff ({getGstRate(3600)}% GST)
-            </p>
-            <p className="mt-1 text-2xl font-semibold text-[#C5A46D] tabular-nums">
-              {formatINR(3600)}
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-6 flex items-center gap-4 rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#121211] p-4">
-          <ResilientImage
-            src={stays[0]?.heroImage ?? ''}
-            alt={stays[0]?.name ?? 'DirectStay NE preview'}
-            fallbackLabel="Media Ready"
-            className="h-16 w-24 shrink-0 rounded-[2px] object-cover"
-          />
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-[#C5A46D]">{stays[0]?.destination}</p>
-            <p className="truncate font-display text-lg font-semibold text-[#F5F1E8]">
-              {stays[0]?.name}
-            </p>
-            <p className="text-xs text-[#8C857B]">
-              Fallback &lt;ResilientImage /&gt; verified · Ready for Ticket T-01
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AppShell } from './components/layout/AppShell';
+import { RouteStub } from './components/layout/RouteStub';
 
 export function App() {
   return (
     <BrowserRouter>
-      <FoundationCheck />
+      <AppShell>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <RouteStub
+                ticket="T-02"
+                track="Traveler B2C"
+                title="Traveler Landing Page"
+                description="Shared Layout Shell (T-01) is active. Next ticket T-02 builds the 7-section B2C landing experience with live destination, stay type, and nights filtering."
+              />
+            }
+          />
+          <Route
+            path="/hosts"
+            element={
+              <RouteStub
+                ticket="T-06"
+                track="Host B2B"
+                title="Host SaaS Landing Page"
+                description="B2B Host shell wired. Ticket T-06 builds the misty green hero, OTA Commission Calculator, 4-Tab PMS Stage, and Starter/Growth pricing."
+              />
+            }
+          />
+          <Route
+            path="/stay/:slug"
+            element={
+              <RouteStub
+                ticket="T-03"
+                track="Traveler B2C"
+                title="Dedicated Property Micro-Site"
+                description="Ticket T-03 builds the property gallery, room category selector, sticky 25%/75% ledger, and WhatsApp host modal."
+              />
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <RouteStub
+                ticket="T-04"
+                track="Traveler B2C"
+                title="Fast 25% Verified UPI Checkout"
+                description="Ticket T-04 captures guest details, simulates verified 25% UPI advance confirmation, and writes directly to bookingStore."
+              />
+            }
+          />
+          <Route
+            path="/pass/:bookingId"
+            element={
+              <RouteStub
+                ticket="T-05"
+                track="Traveler B2C"
+                title="Live Digital Guest Pass"
+                description="Ticket T-05 renders the QR ticket, printable 5%/18% GST receipt modal, interactive state permit checklist, and host local picks."
+              />
+            }
+          />
+          <Route
+            path="/onboard"
+            element={
+              <RouteStub
+                ticket="T-08"
+                track="Host B2B"
+                title="60-Second Host Setup Wizard"
+                description="Ticket T-08 lets new Northeast property owners publish a live /stay/:slug micro-site into localStorage in three steps."
+              />
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <RouteStub
+                ticket="T-07"
+                track="Host B2B"
+                title="Host Front-Desk Mobile PMS"
+                description="Ticket T-07 renders the live Room Calendar synced with Traveler bookings + MMT/Airbnb iCal blocks, Walk-ins, FRRO Form III export, and 1-Tap GST Billing."
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AppShell>
     </BrowserRouter>
   );
 }

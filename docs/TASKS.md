@@ -3,7 +3,7 @@
 Build strictly **one ticket at a time** (client-side B2C first, then Host B2B). Verify `npm run build` passes with zero errors before checking off a ticket.
 
 - [x] **T-00:** Greenfield scaffold, Antigravity rules, `/docs` brain, tokens, types, seed data, `bookingStore` & UI primitives
-- [ ] **T-01:** Shared Layout Shell (`UnifiedNavbar` with `For Travelers` / `For Stays` toggle, mobile drawer, `Footer`, Router shell in `App.tsx`)
+- [x] **T-01:** Shared Layout Shell (`UnifiedNavbar` with `For Travelers` / `For Stays` toggle, mobile drawer, `Footer`, Router shell in `App.tsx`)
 - [ ] **T-02:** Traveler Landing Page (`/`) — Full guided 7-section B2C flow with live destination/type/nights filters
 - [ ] **T-03:** Property Micro-Site (`/stay/:slug`) — Photo gallery, room selector, sticky 25%/75% ledger, WhatsApp host modal, mobile bottom bar
 - [ ] **T-04:** Fast 25% UPI Checkout (`/checkout`) — Guest details, simulated UPI advance, saves booking to `bookingStore`
