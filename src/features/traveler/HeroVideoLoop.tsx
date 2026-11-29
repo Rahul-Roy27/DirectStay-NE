@@ -5,6 +5,7 @@ const HERO_VIDEOS = [
   '/videos/ne-green-hills.mp4',
   '/videos/Video2.mp4',
   '/videos/video3.mp4',
+  '/videos/video4.mp4',
 ] as const;
 
 const HOLD_DURATION_MS = 6500;
@@ -22,8 +23,20 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
   const slotARef = useRef<HTMLVideoElement | null>(null);
   const slotBRef = useRef<HTMLVideoElement | null>(null);
   const activeSlotRef = useRef<0 | 1>(0);
-  const playlistIdxRef = useRef<number>(0);
+  const activeIdxRef = useRef<number>(0);
+  const queuedIdxRef = useRef<number>(1);
+  const failedSrcsRef = useRef<Set<string>>(new Set());
   const isTransitioningRef = useRef<boolean>(false);
+
+  const findNextAvailableIdx = (fromIdx: number, excludeIdx: number): number | null => {
+    for (let offset = 1; offset <= HERO_VIDEOS.length; offset++) {
+      const candidate = (fromIdx + offset) % HERO_VIDEOS.length;
+      if (candidate !== excludeIdx && !failedSrcsRef.current.has(HERO_VIDEOS[candidate])) {
+        return candidate;
+      }
+    }
+    return null;
+  };
 
   // Initialize slot A and preload slot B only on desktop (>= 768px)
   useEffect(() => {
@@ -33,6 +46,8 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
     const slotB = slotBRef.current;
     if (!isDesktop || !slotA || !slotB) return;
 
+    activeIdxRef.current = 0;
+    queuedIdxRef.current = 1;
     slotA.src = HERO_VIDEOS[0];
     slotB.src = HERO_VIDEOS[1];
     slotA.load();
@@ -84,7 +99,7 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
       if (cancelled || isTransitioningRef.current) return;
       const current = getActiveVideo();
       const next = getIdleVideo();
-      const nextPlaylistIdx = (playlistIdxRef.current + 1) % HERO_VIDEOS.length;
+      const nextIdx = queuedIdxRef.current;
 
       isTransitioningRef.current = true;
       next.currentTime = 0;
@@ -108,14 +123,18 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
             gsap.set(next, { zIndex: 1 });
 
             activeSlotRef.current = activeSlotRef.current === 0 ? 1 : 0;
-            playlistIdxRef.current = nextPlaylistIdx;
+            activeIdxRef.current = nextIdx;
 
-            const upcomingIdx = (nextPlaylistIdx + 1) % HERO_VIDEOS.length;
-            current.src = HERO_VIDEOS[upcomingIdx];
-            current.load();
-
-            isTransitioningRef.current = false;
-            scheduleNext();
+            const upcomingIdx = findNextAvailableIdx(nextIdx, nextIdx);
+            if (upcomingIdx !== null) {
+              queuedIdxRef.current = upcomingIdx;
+              current.src = HERO_VIDEOS[upcomingIdx];
+              current.load();
+              isTransitioningRef.current = false;
+              scheduleNext();
+            } else {
+              isTransitioningRef.current = false;
+            }
           },
         }
       );
@@ -128,28 +147,31 @@ export function HeroVideoLoop({ paused }: HeroVideoLoopProps) {
         runCrossfade();
         return;
       }
-      // If a larger clip is still buffering, wait cleanly until ready;
-      // if a clip fails to load, skip forward so the loop never stalls.
+
       const cleanupListeners = () => {
         next.removeEventListener('canplay', onCanPlay);
         next.removeEventListener('error', onError);
       };
+
       const onCanPlay = () => {
         cleanupListeners();
         runCrossfade();
       };
+
       const onError = () => {
         cleanupListeners();
         if (cancelled) return;
-        const skippedIdx = (playlistIdxRef.current + 1) % HERO_VIDEOS.length;
-        playlistIdxRef.current = skippedIdx;
-        const fallbackIdx = (skippedIdx + 1) % HERO_VIDEOS.length;
-        if (fallbackIdx !== skippedIdx) {
+        const failedIdx = queuedIdxRef.current;
+        failedSrcsRef.current.add(HERO_VIDEOS[failedIdx]);
+        const fallbackIdx = findNextAvailableIdx(failedIdx, activeIdxRef.current);
+        if (fallbackIdx !== null) {
+          queuedIdxRef.current = fallbackIdx;
           next.src = HERO_VIDEOS[fallbackIdx];
           next.load();
-          scheduleNext();
+          attemptCrossfade();
         }
       };
+
       next.addEventListener('canplay', onCanPlay);
       next.addEventListener('error', onError);
     };
