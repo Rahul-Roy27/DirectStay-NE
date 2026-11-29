@@ -43,3 +43,15 @@ export function calculateNights(checkIn: string, checkOut: string): number {
   const diffDays = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
   return Number.isFinite(diffDays) && diffDays > 0 ? diffDays : 1;
 }
+
+/**
+ * Returns local calendar date formatted as YYYY-MM-DD, shifted by offsetDays.
+ */
+export function getLocalDateString(offsetDays = 0): string {
+  const date = new Date();
+  date.setDate(date.getDate() + offsetDays);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}

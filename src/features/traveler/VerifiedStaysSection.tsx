@@ -1,19 +1,26 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { ResilientImage } from '../../components/ui/ResilientImage';
-import type { Stay } from '../../types/stay';
+import type { CircuitDestination, Stay } from '../../types/stay';
 import { formatINR } from '../../utils/format';
-import type { DestinationFilter } from './TravelerHero';
+import {
+  formatDestinationName,
+  type DestinationSelection,
+} from './TravelerHero';
+
+export type CityFilter = 'All' | CircuitDestination;
 
 interface VerifiedStaysSectionProps {
   stays: Stay[];
-  activeDestination: DestinationFilter;
+  destination: DestinationSelection;
+  checkIn: string;
   nights: number;
-  onSelectDestination: (destination: DestinationFilter) => void;
+  guests: number;
+  onSelectCity: (city: CityFilter) => void;
   onResetFilters: () => void;
 }
 
-const CITY_PILLS: DestinationFilter[] = [
+const CITY_PILLS: CityFilter[] = [
   'All',
   'Kohima',
   'Khonoma',
@@ -25,11 +32,20 @@ const CITY_PILLS: DestinationFilter[] = [
 
 export function VerifiedStaysSection({
   stays,
-  activeDestination,
+  destination,
+  checkIn,
   nights,
-  onSelectDestination,
+  guests,
+  onSelectCity,
   onResetFilters,
 }: VerifiedStaysSectionProps) {
+  const regionName = formatDestinationName(destination);
+  const queryParams = new URLSearchParams({
+    checkIn,
+    nights: String(nights),
+    guests: String(guests),
+  }).toString();
+
   return (
     <section
       id="stays"
@@ -50,7 +66,8 @@ export function VerifiedStaysSection({
           </div>
 
           <span className="text-sm text-[#D4CEC3] tabular-nums">
-            Showing {stays.length} verified {stays.length === 1 ? 'stay' : 'stays'} · {nights}{' '}
+            Showing {stays.length} verified {stays.length === 1 ? 'stay' : 'stays'}
+            {destination !== 'All' ? ` in ${regionName}` : ''} · {nights}{' '}
             {nights === 1 ? 'night' : 'nights'}
           </span>
         </div>
@@ -62,14 +79,17 @@ export function VerifiedStaysSection({
           className="no-scrollbar mb-6 flex gap-2 overflow-x-auto border-b border-[rgba(197,164,109,0.2)] pb-6"
         >
           {CITY_PILLS.map((city) => {
-            const isActive = activeDestination === city;
+            const isActive =
+              city === 'All'
+                ? destination === 'All'
+                : destination === `city:${city}`;
             return (
               <button
                 key={city}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => onSelectDestination(city)}
+                onClick={() => onSelectCity(city)}
                 className={`min-h-[44px] shrink-0 rounded-[999px] px-4 text-sm whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D] ${
                   isActive
                     ? 'bg-[#C5A46D] font-semibold text-[#121211]'
@@ -85,18 +105,29 @@ export function VerifiedStaysSection({
         {stays.length === 0 ? (
           <div className="flex flex-col items-start gap-4 rounded-[4px] border border-[rgba(197,164,109,0.24)] bg-[#1A1A18] p-8">
             <p className="font-display text-2xl font-semibold text-[#F5F1E8]">
-              No stays match that combination yet.
+              {destination !== 'All'
+                ? `Verified stays in ${regionName} are onboarding soon.`
+                : 'No stays match that combination yet.'}
             </p>
             <p className="text-sm text-[#D4CEC3]">
-              Try viewing all stay categories or switching to another Northeast circuit.
+              Explore our active verified properties across Nagaland, Sikkim, and Meghalaya, or
+              reset filters to view all circuits.
             </p>
-            <button
-              type="button"
-              onClick={onResetFilters}
-              className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99]"
-            >
-              Reset Filters
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onResetFilters}
+                className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99]"
+              >
+                Explore Active Circuits
+              </button>
+              <Link
+                to="/onboard"
+                className="inline-flex min-h-[44px] items-center rounded-[2px] border border-[rgba(197,164,109,0.35)] px-4 text-sm font-medium text-[#C5A46D] transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#F5F1E8]"
+              >
+                List your stay in {regionName} (0% fee)
+              </Link>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -186,7 +217,7 @@ export function VerifiedStaysSection({
                     </div>
 
                     <Link
-                      to={`/stay/${stay.slug}?nights=${nights}`}
+                      to={`/stay/${stay.slug}?${queryParams}`}
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-[rgba(197,164,109,0.45)] px-4 text-sm font-semibold text-[#C5A46D] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[#C5A46D] hover:text-[#121211] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
                     >
                       <span>View Rooms &amp; Book Direct</span>

@@ -1,49 +1,86 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { ResilientImage } from '../../components/ui/ResilientImage';
-import type { CircuitDestination, StayType } from '../../types/stay';
+import { SelectField, type SelectOption } from '../../components/ui/SelectField';
+import type { CircuitDestination, NortheastState } from '../../types/stay';
+import { formatINR } from '../../utils/format';
 import { gsap, useGSAP } from '../../utils/scroll';
 import { HeroVideoLoop } from './HeroVideoLoop';
 
-export type DestinationFilter = 'All' | CircuitDestination;
-export type StayTypeFilter = 'All' | StayType;
+export type DestinationSelection =
+  | 'All'
+  | `state:${NortheastState}`
+  | `city:${CircuitDestination}`;
+
+export type StayCategoryFilter = 'All' | 'Boutique Hotel' | 'Homestay' | 'Guesthouse';
 
 interface TravelerHeroProps {
-  destination: DestinationFilter;
-  stayType: StayTypeFilter;
+  destination: DestinationSelection;
+  checkIn: string;
+  minCheckIn: string;
   nights: number;
-  onDestinationChange: (value: DestinationFilter) => void;
-  onStayTypeChange: (value: StayTypeFilter) => void;
+  guests: number;
+  stayType: StayCategoryFilter;
+  matchCount: number;
+  totalCount: number;
+  avgSavedPerNight: number;
+  onDestinationChange: (value: DestinationSelection) => void;
+  onCheckInChange: (value: string) => void;
   onNightsChange: (value: number) => void;
+  onGuestsChange: (value: number) => void;
+  onStayTypeChange: (value: StayCategoryFilter) => void;
   onSearchSubmit: () => void;
+  onExploreActiveCircuits: () => void;
 }
 
-const DESTINATIONS: DestinationFilter[] = [
-  'All',
-  'Kohima',
-  'Khonoma',
-  'Gangtok',
-  'Pelling',
-  'Shillong',
-  'Lachung',
+const NORTHEAST_STATES: NortheastState[] = [
+  'Arunachal Pradesh',
+  'Assam',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Sikkim',
+  'Tripura',
 ];
 
-const STAY_TYPES: StayTypeFilter[] = [
-  'All',
-  'Boutique Hotel',
-  'Heritage Homestay',
-  'Eco Lodge',
-  'Mountain Retreat',
+const STAY_TYPE_OPTIONS: SelectOption<StayCategoryFilter>[] = [
+  { value: 'All', label: 'All stays' },
+  { value: 'Boutique Hotel', label: 'Boutique Hotel' },
+  { value: 'Homestay', label: 'Homestay' },
+  { value: 'Guesthouse', label: 'Guesthouse' },
 ];
+
+const GUEST_OPTIONS: SelectOption<number>[] = [
+  { value: 1, label: '1 Guest' },
+  { value: 2, label: '2 Guests' },
+  { value: 3, label: '3 Guests' },
+  { value: 4, label: '4+ Guests' },
+];
+
+export function formatDestinationName(selection: DestinationSelection): string {
+  if (selection === 'All') return 'Northeast India';
+  return selection.replace(/^(state|city):/, '');
+}
 
 export function TravelerHero({
   destination,
-  stayType,
+  checkIn,
+  minCheckIn,
   nights,
+  guests,
+  stayType,
+  matchCount,
+  totalCount,
+  avgSavedPerNight,
   onDestinationChange,
-  onStayTypeChange,
+  onCheckInChange,
   onNightsChange,
+  onGuestsChange,
+  onStayTypeChange,
   onSearchSubmit,
+  onExploreActiveCircuits,
 }: TravelerHeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const [motionPaused, setMotionPaused] = useState(false);
@@ -75,10 +112,46 @@ export function TravelerHero({
     { scope: heroRef }
   );
 
+  const destinationOptions = useMemo<SelectOption<DestinationSelection>[]>(
+    () => [
+      { value: 'All', label: `All Northeast (${totalCount} verified stays)` },
+      { value: 'state:Nagaland', label: 'All Nagaland', group: 'Nagaland' },
+      { value: 'city:Kohima', label: 'Kohima', group: 'Nagaland' },
+      { value: 'city:Khonoma', label: 'Khonoma', group: 'Nagaland' },
+      { value: 'state:Sikkim', label: 'All Sikkim', group: 'Sikkim' },
+      { value: 'city:Gangtok', label: 'Gangtok', group: 'Sikkim' },
+      { value: 'city:Pelling', label: 'Pelling', group: 'Sikkim' },
+      { value: 'city:Lachung', label: 'Lachung', group: 'Sikkim' },
+      { value: 'city:Shillong', label: 'Shillong', group: 'Meghalaya' },
+      { value: 'state:Manipur', label: 'Manipur', group: 'Coming Soon' },
+      { value: 'state:Arunachal Pradesh', label: 'Arunachal Pradesh', group: 'Coming Soon' },
+      { value: 'state:Assam', label: 'Assam', group: 'Coming Soon' },
+      { value: 'state:Mizoram', label: 'Mizoram', group: 'Coming Soon' },
+      { value: 'state:Tripura', label: 'Tripura', group: 'Coming Soon' },
+    ],
+    [totalCount]
+  );
+
+  const nightOptions = useMemo<SelectOption<number>[]>(
+    () =>
+      [1, 2, 3, 4, 5, 6, 7].map((count) => ({
+        value: count,
+        label: `${count} ${count === 1 ? 'Night' : 'Nights'}`,
+      })),
+    []
+  );
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSearchSubmit();
+    if (matchCount > 0) {
+      onSearchSubmit();
+    } else {
+      onExploreActiveCircuits();
+    }
   };
+
+  const estimatedSaved = Math.max(0, Math.round(avgSavedPerNight * nights));
+  const selectedRegionLabel = formatDestinationName(destination);
 
   return (
     <section
@@ -101,105 +174,192 @@ export function TravelerHero({
         className="hero-mountain-scrim pointer-events-none absolute inset-0 z-[1]"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col items-center gap-6 text-center md:gap-7">
-        <p
-          data-hero-item
-          className="text-xs font-medium tracking-[0.04em] text-[#C5A46D]"
-        >
-          Direct booking across Kohima · Khonoma · Gangtok · Pelling · Shillong · Lachung
-        </p>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Left Column: Editorial Headline + Value Strip */}
+        <div className="flex flex-col items-start gap-5 text-left lg:col-span-7">
+          <div data-hero-item className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-[#D4CEC3]">
+              Direct booking across
+            </span>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#C5A46D]">
+              {NORTHEAST_STATES.map((state, idx) => (
+                <span key={state} className="inline-flex items-center gap-2 whitespace-nowrap">
+                  {idx > 0 ? (
+                    <span aria-hidden="true" className="text-[#8C857B]">
+                      ·
+                    </span>
+                  ) : null}
+                  <span>{state}</span>
+                </span>
+              ))}
+            </p>
+          </div>
 
-        <h1
-          data-hero-item
-          className="max-w-3xl font-display text-[36px] leading-[1.1] font-semibold tracking-tight text-[#F5F1E8] md:text-[56px] md:leading-[1.06]"
-        >
-          Book Northeast Stays Direct. Skip the 20% OTA Markup.
-        </h1>
+          <h1
+            data-hero-item
+            className="max-w-2xl font-display text-[36px] leading-[1.08] font-semibold tracking-tight text-[#F5F1E8] md:text-[54px] md:leading-[1.05]"
+          >
+            Book Northeast Stays Direct. Skip the 20% OTA Markup.
+          </h1>
 
-        <p
-          data-hero-item
-          className="max-w-2xl text-[15px] leading-relaxed text-[#D4CEC3] md:text-lg"
-        >
-          Verified independent hotels, guesthouses, and homestays—booked directly with the host at
-          their real room tariff.
-        </p>
+          <p
+            data-hero-item
+            className="max-w-xl text-[15px] leading-relaxed text-[#D4CEC3] md:text-lg"
+          >
+            Verified independent hotels, guesthouses, and homestays—booked directly with the host
+            at their real room tariff.
+          </p>
 
-        {/* Warm Ivory Search Bar */}
+          <div
+            data-hero-item
+            className="mt-2 grid w-full max-w-xl grid-cols-1 gap-4 border-t border-[rgba(197,164,109,0.24)] pt-5 sm:grid-cols-3"
+          >
+            <div>
+              <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
+                0% Traveler fee
+              </span>
+              <span className="mt-0.5 block text-xs text-[#D4CEC3]">
+                Real host room tariff
+              </span>
+            </div>
+            <div>
+              <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
+                25% UPI advance
+              </span>
+              <span className="mt-0.5 block text-xs text-[#D4CEC3]">
+                Verified gateway lock
+              </span>
+            </div>
+            <div>
+              <span className="block text-xs font-semibold text-[#C5A46D] tabular-nums">
+                75% at check-in
+              </span>
+              <span className="mt-0.5 block text-xs text-[#D4CEC3]">
+                Pay directly at the desk
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Warm Ivory Search Card */}
         <form
           data-hero-item
           onSubmit={handleSubmit}
-          className="grid w-full grid-cols-1 items-end gap-3 rounded-[4px] border border-[rgba(197,164,109,0.4)] bg-[#F5F1E8] p-4 text-left text-[#121211] sm:grid-cols-2 md:gap-4 md:p-5 lg:grid-cols-12"
+          className="relative z-20 flex w-full flex-col gap-4 rounded-[4px] border border-[rgba(197,164,109,0.45)] bg-[#F5F1E8] p-5 text-left text-[#121211] md:p-7 lg:col-span-5"
         >
-          <div className="lg:col-span-4">
-            <label
-              htmlFor="hero-destination"
-              className="mb-1.5 block text-xs font-medium text-[#2A2E2B]"
-            >
-              Destination
-            </label>
-            <select
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-[#121211] md:text-[28px] md:leading-tight">
+                Find Direct Rates
+              </h2>
+              <p className="mt-0.5 text-xs text-[#2A2E2B]">
+                Instant host calendar availability
+              </p>
+            </div>
+            <span className="rounded-[999px] bg-[#2F6F5E] px-3 py-1 text-xs font-medium text-[#F5F1E8] whitespace-nowrap tabular-nums">
+              Save ₹500–₹1,200/nt
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            <SelectField
               id="hero-destination"
+              label="Destination"
               value={destination}
-              onChange={(e) => onDestinationChange(e.target.value as DestinationFilter)}
-              className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-[#F5F1E8] px-3 text-base text-[#121211] transition-colors duration-200 focus:border-[#121211] focus:outline-2 focus:outline-offset-2 focus:outline-[#121211]"
-            >
-              {DESTINATIONS.map((item) => (
-                <option key={item} value={item}>
-                  {item === 'All' ? 'All Northeast' : item}
-                </option>
-              ))}
-            </select>
+              options={destinationOptions}
+              onChange={onDestinationChange}
+            />
+
+            {/* 2x2 Secondary Controls Grid */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="hero-checkin"
+                  className="mb-1.5 block text-xs font-medium text-[#2A2E2B]"
+                >
+                  Check-in
+                </label>
+                <input
+                  id="hero-checkin"
+                  type="date"
+                  min={minCheckIn}
+                  value={checkIn}
+                  onChange={(e) => onCheckInChange(e.target.value || minCheckIn)}
+                  className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-white px-3 text-base text-[#121211] tabular-nums transition-colors duration-200 hover:border-[#121211]/55 focus:border-[#C5A46D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A46D]"
+                />
+              </div>
+
+              <SelectField
+                id="hero-nights"
+                label="Nights"
+                value={nights}
+                options={nightOptions}
+                onChange={onNightsChange}
+                tabular
+              />
+
+              <SelectField
+                id="hero-guests"
+                label="Guests"
+                value={guests}
+                options={GUEST_OPTIONS}
+                onChange={onGuestsChange}
+                tabular
+              />
+
+              <SelectField
+                id="hero-stay-type"
+                label="Stay type"
+                value={stayType}
+                options={STAY_TYPE_OPTIONS}
+                onChange={onStayTypeChange}
+              />
+            </div>
           </div>
 
-          <div className="lg:col-span-3">
-            <label
-              htmlFor="hero-stay-type"
-              className="mb-1.5 block text-xs font-medium text-[#2A2E2B]"
-            >
-              Stay type
-            </label>
-            <select
-              id="hero-stay-type"
-              value={stayType}
-              onChange={(e) => onStayTypeChange(e.target.value as StayTypeFilter)}
-              className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-[#F5F1E8] px-3 text-base text-[#121211] transition-colors duration-200 focus:border-[#121211] focus:outline-2 focus:outline-offset-2 focus:outline-[#121211]"
-            >
-              {STAY_TYPES.map((item) => (
-                <option key={item} value={item}>
-                  {item === 'All' ? 'All stays' : item}
-                </option>
-              ))}
-            </select>
+          <div className="flex items-center justify-between gap-2 rounded-[2px] border border-[#D4CEC3] bg-[#D4CEC3]/35 px-3.5 py-2.5 text-xs">
+            <span className="font-medium text-[#121211] tabular-nums">
+              {matchCount} verified {matchCount === 1 ? 'stay' : 'stays'}
+            </span>
+            <span className="font-semibold text-[#2F6F5E] tabular-nums">
+              {matchCount > 0
+                ? `Avg. ${formatINR(estimatedSaved)} saved (${nights} ${nights === 1 ? 'nt' : 'nts'})`
+                : 'Onboarding hosts soon'}
+            </span>
           </div>
 
-          <div className="lg:col-span-2">
-            <label
-              htmlFor="hero-nights"
-              className="mb-1.5 block text-xs font-medium text-[#2A2E2B]"
-            >
-              Nights
-            </label>
-            <select
-              id="hero-nights"
-              value={nights}
-              onChange={(e) => onNightsChange(Number(e.target.value) || 2)}
-              className="h-12 min-h-[44px] w-full rounded-[2px] border border-[#121211]/25 bg-[#F5F1E8] px-3 text-base text-[#121211] tabular-nums transition-colors duration-200 focus:border-[#121211] focus:outline-2 focus:outline-offset-2 focus:outline-[#121211]"
-            >
-              {[1, 2, 3, 4, 5, 6, 7].map((count) => (
-                <option key={count} value={count}>
-                  {count} {count === 1 ? 'Night' : 'Nights'}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-3">
-            <button
-              type="submit"
-              className="inline-flex h-12 min-h-[44px] w-full items-center justify-center rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] whitespace-nowrap transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211]"
-            >
-              Show Direct Rates
-            </button>
+          <div className="flex flex-col gap-2">
+            {matchCount > 0 ? (
+              <button
+                type="submit"
+                className="inline-flex h-12 min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] whitespace-nowrap transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211]"
+              >
+                <span className="tabular-nums">
+                  Show {matchCount} Direct {matchCount === 1 ? 'Rate' : 'Rates'}
+                </span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onExploreActiveCircuits}
+                  className="inline-flex h-12 min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#C5A46D] px-4 text-sm font-semibold text-[#121211] whitespace-nowrap transition-[background-color,transform] duration-200 ease-out hover:bg-[#D4B682] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121211]"
+                >
+                  <span className="tabular-nums">
+                    Explore Active Circuits ({totalCount} Stays)
+                  </span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <Link
+                  to="/onboard"
+                  className="inline-flex min-h-[36px] items-center justify-center gap-1 text-center text-xs font-medium text-[#8E734E] transition-colors duration-200 hover:text-[#121211]"
+                >
+                  <span>Own a stay in {selectedRegionLabel}? List at 0% fee</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </>
+            )}
           </div>
         </form>
       </div>

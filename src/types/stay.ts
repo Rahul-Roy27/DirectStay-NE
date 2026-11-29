@@ -12,6 +12,13 @@ export type StayState =
   | 'Meghalaya'
   | 'Arunachal Pradesh';
 
+export type NortheastState =
+  | StayState
+  | 'Assam'
+  | 'Manipur'
+  | 'Mizoram'
+  | 'Tripura';
+
 export type StayType =
   | 'Boutique Hotel'
   | 'Heritage Homestay'
