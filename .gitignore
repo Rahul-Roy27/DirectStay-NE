@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# TypeScript incremental cache
+*.tsbuildinfo
+
+# Environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Temporary UI/UX reference screenshots (not bundled or committed)
+ui-references/
