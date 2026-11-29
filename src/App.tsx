@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { RouteStub } from './components/layout/RouteStub';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { GuestPassPage } from './pages/GuestPassPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { StayMicrositePage } from './pages/StayMicrositePage';
 import { TravelerHomePage } from './pages/TravelerHomePage';
@@ -25,17 +26,7 @@ export function App() {
           />
           <Route path="/stay/:slug" element={<StayMicrositePage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
-          <Route
-            path="/pass/:bookingId"
-            element={
-              <RouteStub
-                ticket="T-05"
-                track="Traveler B2C"
-                title="Live Digital Guest Pass"
-                description="Ticket T-05 renders the QR ticket, printable 5%/18% GST receipt modal, interactive state permit checklist, and host local picks."
-              />
-            }
-          />
+          <Route path="/pass/:bookingId" element={<GuestPassPage />} />
           <Route
             path="/onboard"
             element={

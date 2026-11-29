@@ -84,3 +84,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-gst-receipt,
+  #printable-gst-receipt * {
+    visibility: visible !important;
+  }
+
+  #printable-gst-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #121211 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
